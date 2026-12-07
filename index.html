@@ -8,17 +8,11 @@
 <title>LIFE OS — Personal Dashboard</title>
 
 <style>
-:root {
-  --bg:#101116;
-  --panel:#181a22;
-  --panel2:#20222c;
-  --border:#292b36;
-  --text:#f4f3fa;
-  --muted:#9294a5;
-  --accent:#a78bfa;
-  --green:#77d6ae;
-  --blue:#83b9ff;
-  --orange:#f4b77d;
+:root{
+  --bg:#101116;--panel:#181a22;--panel2:#20222c;
+  --border:#292b36;--text:#f4f3fa;--muted:#9294a5;
+  --accent:#a78bfa;--green:#77d6ae;--blue:#83b9ff;
+  --orange:#f4b77d;--pink:#f08db4;
 }
 *{box-sizing:border-box}
 body{
@@ -42,25 +36,37 @@ button{cursor:pointer}
 }
 .logo strong{font-size:17px;letter-spacing:1.5px}
 .logo small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
-.nav-label{color:#656778;font-size:10px;font-weight:700;letter-spacing:1.5px;padding:0 12px;margin:12px 0}
+.nav-label{
+  color:#656778;font-size:10px;font-weight:700;
+  letter-spacing:1.5px;padding:0 12px;margin:12px 0;
+}
 .nav button{
   width:100%;display:flex;align-items:center;gap:13px;padding:12px;
-  border:0;background:transparent;color:var(--muted);border-radius:11px;
-  text-align:left;margin:3px 0;font-size:13px;
+  border:0;background:transparent;color:var(--muted);
+  border-radius:11px;text-align:left;margin:3px 0;font-size:13px;
 }
 .nav button:hover,.nav button.active{background:#24212f;color:#c5b3ff}
 .nav button.active{box-shadow:inset 2px 0 var(--accent)}
 .nav-icon{font-size:17px;width:20px;text-align:center}
 .sidebar-bottom{margin-top:auto}
-.profile{display:flex;align-items:center;gap:10px;padding:15px 8px;border-top:1px solid var(--border)}
-.avatar{width:34px;height:34px;border-radius:50%;background:#343044;display:grid;place-items:center;color:#c7b5ff}
+.profile{
+  display:flex;align-items:center;gap:10px;padding:15px 8px;
+  border-top:1px solid var(--border)
+}
+.avatar{
+  width:34px;height:34px;border-radius:50%;background:#343044;
+  display:grid;place-items:center;color:#c7b5ff
+}
 .profile small{color:var(--muted);font-size:11px;display:block;margin-top:3px}
 .main{margin-left:245px;width:calc(100% - 245px);padding:38px 5%;max-width:1600px}
 .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}
 .eyebrow{font-size:11px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}
 h1{font-size:29px;letter-spacing:-1px;margin:8px 0}
 .subtitle{color:var(--muted);font-size:13px}
-.date{font-size:12px;color:var(--muted);background:var(--panel);padding:11px 14px;border:1px solid var(--border);border-radius:12px}
+.date{
+  font-size:12px;color:var(--muted);background:var(--panel);
+  padding:11px 14px;border:1px solid var(--border);border-radius:12px
+}
 .page{display:none}
 .page.active{display:block}
 .hero{
@@ -71,41 +77,63 @@ h1{font-size:29px;letter-spacing:-1px;margin:8px 0}
 .hero .eyebrow{color:#c3b0f4}
 .hero h2{font-size:24px;margin:12px 0 7px;letter-spacing:-.7px}
 .hero p{font-size:13px;color:#b9b3c8;margin:0;line-height:1.6}
-.hero-tag{display:inline-block;margin-top:18px;padding:8px 12px;background:#ffffff12;border:1px solid #ffffff20;border-radius:9px;font-size:11px;color:#e3dafa}
+.hero-tag{
+  display:inline-block;margin-top:18px;padding:8px 12px;
+  background:#ffffff12;border:1px solid #ffffff20;
+  border-radius:9px;font-size:11px;color:#e3dafa
+}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:22px}
 .card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:19px}
 .card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
 .card-title{font-size:13px;font-weight:600}
-.card-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--panel2);font-size:17px}
+.card-icon{
+  width:34px;height:34px;display:grid;place-items:center;
+  border-radius:10px;background:var(--panel2);font-size:17px
+}
 .metric{font-size:27px;font-weight:700;letter-spacing:-1px}
 .metric-label{color:var(--muted);font-size:11px;margin-top:5px}
 .section-title{font-size:15px;font-weight:650;margin:0 0 15px}
 .content-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:17px}
-.task-row{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--border)}
+.task-row{
+  display:flex;align-items:center;gap:11px;padding:12px 0;
+  border-bottom:1px solid var(--border)
+}
 .task-row:last-child{border:0}
 .task-row input{accent-color:var(--accent);width:16px;height:16px}
 .task-name{font-size:12px;flex:1}
 .task-name.done{text-decoration:line-through;color:var(--muted)}
-.task-category{font-size:10px;color:var(--muted);background:var(--panel2);padding:5px 8px;border-radius:7px}
+.task-category{
+  font-size:10px;color:var(--muted);background:var(--panel2);
+  padding:5px 8px;border-radius:7px
+}
 .progress{height:5px;background:#30313c;border-radius:9px;overflow:hidden;margin-top:13px}
-.progress span{height:100%;display:block;background:var(--accent);border-radius:9px;transition:width .2s}
-.panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:21px;margin-bottom:17px}
-.panel-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.progress span{
+  height:100%;display:block;background:var(--accent);
+  border-radius:9px;transition:width .2s
+}
+.panel{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:16px;padding:21px;margin-bottom:17px
+}
+.panel-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:10px}
 .btn{
   background:#a78bfa;color:#171321;border:0;border-radius:10px;
-  padding:10px 15px;font-size:12px;font-weight:700;
+  padding:10px 15px;font-size:12px;font-weight:700
 }
 .btn:hover{filter:brightness(1.1)}
 .btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
 .input{
   background:#111219;color:var(--text);border:1px solid var(--border);
-  padding:12px;border-radius:10px;width:100%;outline:none;font-size:13px;
+  padding:12px;border-radius:10px;width:100%;outline:none;font-size:13px
 }
 .input:focus{border-color:var(--accent)}
 .form-row{display:flex;gap:9px;margin-bottom:15px}
 .form-row>*{min-width:0}
 .empty{color:var(--muted);font-size:12px;padding:15px 0}
-.item{padding:14px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.item{
+  padding:14px 0;border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;gap:12px
+}
 .item:last-child{border:0}
 .item strong{font-size:13px}
 .item small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
@@ -113,68 +141,131 @@ h1{font-size:29px;letter-spacing:-1px;margin:8px 0}
 .action-row{display:flex;gap:9px;flex-wrap:wrap}
 .mobile-nav{display:none}
 
-/* Calendrier */
+/* Calendrier mensuel */
+.calendar-shell{overflow:hidden}
+.calendar-toolbar{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;margin-bottom:20px
+}
+.month-title{font-size:19px;font-weight:700;text-transform:capitalize}
+.month-controls{display:flex;gap:8px}
+.month-controls button{
+  width:38px;height:38px;border-radius:10px;
+  border:1px solid var(--border);background:var(--panel2);
+  color:var(--text);font-size:19px
+}
+.month-controls button:hover{border-color:var(--accent);color:var(--accent)}
+.today-btn{
+  border:1px solid var(--border);background:transparent;
+  color:var(--muted);padding:8px 11px;border-radius:9px;font-size:11px
+}
+.calendar-grid{
+  display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:6px
+}
+.weekday{
+  text-align:center;color:var(--muted);font-size:10px;
+  font-weight:700;padding:8px 0;text-transform:uppercase
+}
+.day-cell{
+  min-height:75px;border:1px solid var(--border);
+  background:#14151d;border-radius:10px;padding:8px 5px;
+  color:var(--text);display:flex;flex-direction:column;
+  align-items:center;gap:7px;transition:.15s
+}
+.day-cell:hover{border-color:#7763a9;background:#201d2b}
+.day-cell.outside{opacity:.3}
+.day-cell.selected{border:1px solid var(--accent);background:#29223b}
+.day-cell.today .day-number{
+  background:var(--accent);color:#171321;
+}
+.day-number{
+  width:25px;height:25px;border-radius:50%;
+  display:grid;place-items:center;font-size:12px;font-weight:600
+}
+.day-dots{display:flex;justify-content:center;gap:3px;flex-wrap:wrap;min-height:7px}
+.day-dot{width:6px;height:6px;border-radius:50%;display:inline-block}
+.dot-etudes{background:var(--blue)}
+.dot-sport{background:var(--green)}
+.dot-personnel{background:var(--orange)}
+.dot-projet{background:var(--pink)}
+.dot-autre{background:var(--accent)}
+.calendar-legend{
+  display:flex;gap:13px;flex-wrap:wrap;margin-top:17px;
+  color:var(--muted);font-size:10px
+}
+.legend-item{display:flex;align-items:center;gap:6px}
+.legend-dot{width:7px;height:7px;border-radius:50%}
+.selected-day-heading{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:10px;margin-bottom:10px
+}
+.selected-day-heading h3{
+  font-size:14px;margin:0;text-transform:capitalize
+}
 .calendar-event{
   display:flex;justify-content:space-between;align-items:center;
-  gap:12px;padding:14px 0;border-bottom:1px solid var(--border);
+  gap:12px;padding:13px 0;border-bottom:1px solid var(--border)
 }
 .calendar-event:last-child{border-bottom:0}
 .calendar-event strong{font-size:13px}
 .calendar-event small{
-  display:block;color:var(--muted);font-size:11px;margin-top:5px;
+  display:block;color:var(--muted);font-size:11px;margin-top:5px
 }
-.calendar-date{
-  min-width:48px;text-align:center;background:var(--panel2);
-  border:1px solid var(--border);border-radius:10px;padding:8px 5px;
-}
-.calendar-date strong{font-size:17px;display:block}
-.calendar-date small{font-size:9px;text-transform:uppercase;margin-top:2px}
 .calendar-info{flex:1;min-width:0}
 .calendar-tag{
   display:inline-block;margin-top:7px;padding:4px 7px;
-  background:#a78bfa18;color:#c5b3ff;border-radius:6px;font-size:10px;
+  background:#a78bfa18;color:#c5b3ff;border-radius:6px;font-size:10px
 }
 .calendar-delete{
-  border:0;background:transparent;color:#9b8292;font-size:19px;padding:8px;
+  border:0;background:transparent;color:#9b8292;
+  font-size:19px;padding:8px
 }
 .calendar-section-label{
   color:var(--muted);font-size:10px;letter-spacing:1px;
-  text-transform:uppercase;margin:18px 0 5px;
+  text-transform:uppercase;margin:18px 0 5px
 }
 .footer-note{font-size:10px;color:#666979;text-align:center;margin-top:35px}
 
 @media(max-width:850px){
- .sidebar{width:205px}
- .main{margin-left:205px;width:calc(100% - 205px);padding:30px 4%}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .content-grid{grid-template-columns:1fr}
+  .sidebar{width:205px}
+  .main{margin-left:205px;width:calc(100% - 205px);padding:30px 4%}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .content-grid{grid-template-columns:1fr}
 }
 @media(max-width:600px){
- .sidebar{display:none}
- .main{margin:0;width:100%;padding:25px 17px 110px}
- .topbar{align-items:flex-start;gap:10px}
- h1{font-size:25px}
- .date{font-size:10px;padding:9px}
- .hero{padding:22px}
- .hero h2{font-size:21px}
- .grid{gap:10px}
- .card{padding:14px}
- .metric{font-size:24px}
- .mobile-nav{
-   display:flex;position:fixed;bottom:0;left:0;right:0;z-index:10;
-   background:#171820f5;backdrop-filter:blur(15px);
-   border-top:1px solid var(--border);justify-content:flex-start;
-   overflow-x:auto;padding:10px 3px calc(10px + env(safe-area-inset-bottom));
- }
- .mobile-nav button{
-   background:transparent;border:0;color:var(--muted);
-   font-size:9px;display:flex;flex:1 0 58px;
-   flex-direction:column;align-items:center;gap:5px;
- }
- .mobile-nav button.active{color:var(--accent)}
- .mobile-nav span{font-size:18px}
- .form-row{flex-wrap:wrap}
- .form-row>*{flex:1 1 100%}
+  .sidebar{display:none}
+  .main{margin:0;width:100%;padding:25px 17px 110px}
+  .topbar{align-items:flex-start;gap:10px}
+  h1{font-size:25px}
+  .date{font-size:10px;padding:9px}
+  .hero{padding:22px}
+  .hero h2{font-size:21px}
+  .grid{gap:10px}
+  .card{padding:14px}
+  .metric{font-size:24px}
+  .mobile-nav{
+    display:flex;position:fixed;bottom:0;left:0;right:0;z-index:10;
+    background:#171820f5;backdrop-filter:blur(15px);
+    border-top:1px solid var(--border);justify-content:flex-start;
+    overflow-x:auto;padding:10px 3px calc(10px + env(safe-area-inset-bottom))
+  }
+  .mobile-nav button{
+    background:transparent;border:0;color:var(--muted);
+    font-size:9px;display:flex;flex:1 0 58px;
+    flex-direction:column;align-items:center;gap:5px
+  }
+  .mobile-nav button.active{color:var(--accent)}
+  .mobile-nav span{font-size:18px}
+  .form-row{flex-wrap:wrap}
+  .form-row>*{flex:1 1 100%}
+  .day-cell{min-height:58px;padding:5px 2px;gap:5px}
+  .day-number{width:23px;height:23px;font-size:11px}
+  .calendar-grid{gap:3px}
+  .weekday{font-size:9px}
+  .calendar-toolbar{flex-wrap:wrap}
+  .month-title{font-size:17px}
+  .calendar-legend{gap:9px}
 }
 </style>
 </head>
@@ -187,7 +278,6 @@ h1{font-size:29px;letter-spacing:-1px;margin:8px 0}
     <div class="logo-mark">L</div>
     <div><strong>LIFE OS</strong><small>PERSONAL SPACE</small></div>
   </div>
-
   <div class="nav-label">ESPACE PRINCIPAL</div>
   <nav class="nav">
     <button class="active" data-page="home"><span class="nav-icon">⌂</span>Vue d'ensemble</button>
@@ -197,7 +287,6 @@ h1{font-size:29px;letter-spacing:-1px;margin:8px 0}
     <button data-page="sport"><span class="nav-icon">◈</span>Sport</button>
     <button data-page="projects"><span class="nav-icon">◇</span>Projets partagés</button>
   </nav>
-
   <div class="sidebar-bottom">
     <div class="nav-label">ESPACE PERSONNEL</div>
     <div class="profile">
@@ -208,7 +297,6 @@ h1{font-size:29px;letter-spacing:-1px;margin:8px 0}
 </aside>
 
 <main class="main">
-
 <header class="topbar">
   <div>
     <div class="eyebrow">PERSONAL OPERATING SYSTEM</div>
@@ -226,7 +314,6 @@ h1{font-size:29px;letter-spacing:-1px;margin:8px 0}
     <p>Organise tes journées, avance sur tes objectifs et garde l'essentiel en vue.</p>
     <span class="hero-tag">✦ Une journée à la fois.</span>
   </div>
-
   <div class="grid">
     <div class="card">
       <div class="card-head"><span class="card-title">Tâches à faire</span><span class="card-icon">✓</span></div>
@@ -244,7 +331,6 @@ h1{font-size:29px;letter-spacing:-1px;margin:8px 0}
       <div class="metric-label">Séances enregistrées</div>
     </div>
   </div>
-
   <div class="content-grid">
     <div class="panel">
       <div class="panel-heading">
@@ -253,7 +339,6 @@ h1{font-size:29px;letter-spacing:-1px;margin:8px 0}
       </div>
       <div id="home-tasks"></div>
     </div>
-
     <div class="panel">
       <div class="panel-heading"><h3 class="section-title">Progression du jour</h3></div>
       <div class="metric" id="progress-label">0%</div>
@@ -262,7 +347,6 @@ h1{font-size:29px;letter-spacing:-1px;margin:8px 0}
       <p class="subtitle" style="margin-top:17px">Chaque petite avancée compte.</p>
     </div>
   </div>
-
   <div class="panel">
     <div class="panel-heading">
       <h3 class="section-title">Mes prochains événements</h3>
@@ -280,10 +364,8 @@ h1{font-size:29px;letter-spacing:-1px;margin:8px 0}
       <div class="form-row">
         <input class="input" id="task-input" placeholder="Ex. Réviser mon chapitre de maths..." required>
         <select class="input" id="task-category" style="max-width:150px">
-          <option>Personnel</option>
-          <option>Études</option>
-          <option>Sport</option>
-          <option>Projet</option>
+          <option>Personnel</option><option>Études</option>
+          <option>Sport</option><option>Projet</option>
         </select>
         <button class="btn">Ajouter +</button>
       </div>
@@ -303,7 +385,7 @@ h1{font-size:29px;letter-spacing:-1px;margin:8px 0}
   <div class="hero">
     <div class="eyebrow">TON PLANNING</div>
     <h2>Ton calendrier.</h2>
-    <p>Note tes contrôles, devoirs, entraînements et rendez-vous importants.</p>
+    <p>Visualise ton mois, repère tes événements et organise tes journées.</p>
   </div>
 
   <div class="panel">
@@ -313,20 +395,46 @@ h1{font-size:29px;letter-spacing:-1px;margin:8px 0}
         <input class="input" id="calendar-title" placeholder="Ex. Contrôle de mathématiques" required>
         <input class="input" id="calendar-date" type="date" required>
         <select class="input" id="calendar-category">
-          <option>Études</option>
-          <option>Sport</option>
-          <option>Personnel</option>
-          <option>Projet</option>
-          <option>Autre</option>
+          <option>Études</option><option>Sport</option>
+          <option>Personnel</option><option>Projet</option><option>Autre</option>
         </select>
         <button class="btn">Ajouter au calendrier +</button>
       </div>
     </form>
   </div>
 
+  <div class="panel calendar-shell">
+    <div class="calendar-toolbar">
+      <div class="month-title" id="month-title"></div>
+      <div class="month-controls">
+        <button type="button" id="prev-month" aria-label="Mois précédent">‹</button>
+        <button type="button" id="next-month" aria-label="Mois suivant">›</button>
+      </div>
+      <button type="button" class="today-btn" id="go-today">Aujourd'hui</button>
+    </div>
+
+    <div class="calendar-grid" id="calendar-grid"></div>
+
+    <div class="calendar-legend">
+      <span class="legend-item"><i class="legend-dot dot-etudes"></i>Études</span>
+      <span class="legend-item"><i class="legend-dot dot-sport"></i>Sport</span>
+      <span class="legend-item"><i class="legend-dot dot-personnel"></i>Personnel</span>
+      <span class="legend-item"><i class="legend-dot dot-projet"></i>Projet</span>
+      <span class="legend-item"><i class="legend-dot dot-autre"></i>Autre</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="selected-day-heading">
+      <h3 id="selected-day-title">Événements du jour</h3>
+      <span class="eyebrow" id="selected-event-total">0 ÉVÉNEMENT</span>
+    </div>
+    <div id="selected-day-events"></div>
+  </div>
+
   <div class="panel">
     <div class="panel-heading">
-      <h3 class="section-title">Mes événements</h3>
+      <h3 class="section-title">Tous mes événements</h3>
       <span class="eyebrow" id="event-total">0 ÉVÉNEMENT</span>
     </div>
     <div id="calendar-list"></div>
@@ -388,12 +496,10 @@ h1{font-size:29px;letter-spacing:-1px;margin:8px 0}
   </div>
 </div>
 
-<div class="footer-note">LIFE OS · VERSION 0.2 · TES DONNÉES RESTENT SUR CET APPAREIL</div>
-
+<div class="footer-note">LIFE OS · VERSION 0.3 · TES DONNÉES RESTENT SUR CET APPAREIL</div>
 </main>
 </div>
 
-<!-- NAVIGATION MOBILE -->
 <nav class="mobile-nav">
   <button class="active" data-page="home"><span>⌂</span>Accueil</button>
   <button data-page="tasks"><span>✓</span>Tâches</button>
@@ -406,42 +512,32 @@ h1{font-size:29px;letter-spacing:-1px;margin:8px 0}
 <script>
 const KEY = "life-os-v01";
 
-let data = {
-  tasks: [],
-  studies: [],
-  sports: [],
-  events: []
-};
+let data = {tasks:[],studies:[],sports:[],events:[]};
 
 function makeId(){
-  if(window.crypto && crypto.randomUUID){
-    return crypto.randomUUID();
-  }
-  return "id-" + Date.now() + "-" + Math.random().toString(16).slice(2);
+  if(window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  return "id-"+Date.now()+"-"+Math.random().toString(16).slice(2);
 }
 
 function normalizeItems(items){
   if(!Array.isArray(items)) return [];
-
-  return items.map(item => ({
-    id: String(item.id || makeId()).replace(/[^a-zA-Z0-9_-]/g,""),
-    title: String(item.title || ""),
-    ...item
-  })).filter(item => item.title);
+  return items.map(item=>({
+    ...item,
+    id:String(item.id || makeId()).replace(/[^a-zA-Z0-9_-]/g,""),
+    title:String(item.title || "")
+  })).filter(item=>item.title);
 }
 
 function loadData(){
   try{
-    const saved = localStorage.getItem(KEY);
-
+    const saved=localStorage.getItem(KEY);
     if(saved){
-      const parsed = JSON.parse(saved);
-
-      data = {
-        tasks: normalizeItems(parsed.tasks),
-        studies: normalizeItems(parsed.studies),
-        sports: normalizeItems(parsed.sports),
-        events: normalizeItems(parsed.events)
+      const parsed=JSON.parse(saved);
+      data={
+        tasks:normalizeItems(parsed.tasks),
+        studies:normalizeItems(parsed.studies),
+        sports:normalizeItems(parsed.sports),
+        events:normalizeItems(parsed.events)
       };
     }
   }catch(error){
@@ -460,15 +556,11 @@ function saveData(){
 
 function safeText(value){
   return String(value).replace(/[&<>"']/g,c=>({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   }[c]));
 }
 
-const pages = {
+const pages={
   home:["Vue d'ensemble","Tout ce qui compte, au même endroit."],
   tasks:["Mes tâches","Organise tes priorités."],
   calendar:["Calendrier","Toutes tes dates importantes au même endroit."],
@@ -479,350 +571,406 @@ const pages = {
 
 function showPage(id){
   if(!pages[id]) return;
-
-  document.querySelectorAll(".page").forEach(page => {
+  document.querySelectorAll(".page").forEach(page=>{
     page.classList.toggle("active",page.id===id);
   });
-
-  document.querySelectorAll("[data-page]").forEach(button => {
+  document.querySelectorAll("[data-page]").forEach(button=>{
     button.classList.toggle("active",button.dataset.page===id);
   });
-
-  document.getElementById("page-title").textContent = pages[id][0];
-  document.getElementById("page-subtitle").textContent = pages[id][1];
-
+  document.getElementById("page-title").textContent=pages[id][0];
+  document.getElementById("page-subtitle").textContent=pages[id][1];
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
-document.querySelectorAll("[data-page]").forEach(button => {
-  button.addEventListener("click",() => showPage(button.dataset.page));
+document.querySelectorAll("[data-page]").forEach(button=>{
+  button.addEventListener("click",()=>showPage(button.dataset.page));
 });
 
 /* TÂCHES */
-document.getElementById("task-form").addEventListener("submit",event => {
+document.getElementById("task-form").addEventListener("submit",event=>{
   event.preventDefault();
-
-  const input = document.getElementById("task-input");
-  const title = input.value.trim();
-
+  const input=document.getElementById("task-input");
+  const title=input.value.trim();
   if(!title) return;
-
   data.tasks.unshift({
-    id:makeId(),
-    title,
+    id:makeId(),title,
     category:document.getElementById("task-category").value,
     done:false
   });
-
-  input.value = "";
+  input.value="";
   saveData();
 });
 
 function toggleTask(id){
-  const task = data.tasks.find(item => item.id===id);
-
-  if(task){
-    task.done = !task.done;
-    saveData();
-  }
+  const task=data.tasks.find(item=>item.id===id);
+  if(task){task.done=!task.done;saveData();}
 }
 
 function deleteTask(id){
-  data.tasks = data.tasks.filter(item => item.id!==id);
+  data.tasks=data.tasks.filter(item=>item.id!==id);
   saveData();
 }
 
 /* ÉTUDES */
-document.getElementById("study-form").addEventListener("submit",event => {
+document.getElementById("study-form").addEventListener("submit",event=>{
   event.preventDefault();
-
-  const input = document.getElementById("study-input");
-  const title = input.value.trim();
-
+  const input=document.getElementById("study-input");
+  const title=input.value.trim();
   if(!title) return;
-
-  data.studies.unshift({
-    id:makeId(),
-    title
-  });
-
-  input.value = "";
+  data.studies.unshift({id:makeId(),title});
+  input.value="";
   saveData();
 });
 
 /* SPORT */
-document.getElementById("sport-form").addEventListener("submit",event => {
+document.getElementById("sport-form").addEventListener("submit",event=>{
   event.preventDefault();
-
-  const input = document.getElementById("sport-input");
-  const title = input.value.trim();
-
+  const input=document.getElementById("sport-input");
+  const title=input.value.trim();
   if(!title) return;
-
   data.sports.unshift({
-    id:makeId(),
-    title,
+    id:makeId(),title,
     date:new Date().toLocaleDateString("fr-FR")
   });
-
-  input.value = "";
+  input.value="";
   saveData();
 });
 
-/* CALENDRIER */
-const calendarDateInput = document.getElementById("calendar-date");
-
+/* DATES */
 function getLocalDate(){
-  const now = new Date();
-  const local = new Date(now.getTime() - now.getTimezoneOffset()*60000);
+  const now=new Date();
+  const local=new Date(now.getTime()-now.getTimezoneOffset()*60000);
   return local.toISOString().slice(0,10);
 }
 
-calendarDateInput.value = getLocalDate();
+function parseDate(dateString){
+  const parts=String(dateString).split("-").map(Number);
+  if(parts.length!==3 || parts.some(Number.isNaN)) return null;
+  const date=new Date(parts[0],parts[1]-1,parts[2]);
+  if(date.getFullYear()!==parts[0] || date.getMonth()!==parts[1]-1 || date.getDate()!==parts[2]) return null;
+  return date;
+}
 
-document.getElementById("calendar-form").addEventListener("submit",event => {
+function formatEventDate(dateString){
+  const date=parseDate(dateString);
+  if(!date) return dateString;
+  return date.toLocaleDateString("fr-FR",{
+    weekday:"long",day:"numeric",month:"long",year:"numeric"
+  });
+}
+
+/* CALENDRIER */
+const calendarDateInput=document.getElementById("calendar-date");
+calendarDateInput.value=getLocalDate();
+
+let displayedMonth=new Date();
+displayedMonth.setDate(1);
+
+let selectedDate=getLocalDate();
+
+document.getElementById("calendar-form").addEventListener("submit",event=>{
   event.preventDefault();
-
-  const title = document.getElementById("calendar-title").value.trim();
-  const date = calendarDateInput.value;
-  const category = document.getElementById("calendar-category").value;
-
+  const title=document.getElementById("calendar-title").value.trim();
+  const date=calendarDateInput.value;
+  const category=document.getElementById("calendar-category").value;
   if(!title || !date) return;
 
-  data.events.push({
-    id:makeId(),
-    title,
-    date,
-    category
-  });
+  data.events.push({id:makeId(),title,date,category});
+  selectedDate=date;
+  const parsed=parseDate(date);
+  if(parsed) displayedMonth=new Date(parsed.getFullYear(),parsed.getMonth(),1);
 
   document.getElementById("calendar-form").reset();
-  calendarDateInput.value = getLocalDate();
-
+  calendarDateInput.value=getLocalDate();
   saveData();
 });
 
 function deleteEvent(id){
-  data.events = data.events.filter(item => item.id!==id);
+  data.events=data.events.filter(item=>item.id!==id);
   saveData();
 }
 
-function formatEventDate(dateString){
-  const date = new Date(dateString + "T12:00:00");
-
-  if(Number.isNaN(date.getTime())) return dateString;
-
-  return date.toLocaleDateString("fr-FR",{
-    weekday:"long",
-    day:"numeric",
-    month:"long",
-    year:"numeric"
-  });
+function categoryClass(category){
+  const key=String(category || "Autre").toLowerCase();
+  if(key==="études" || key==="etudes") return "etudes";
+  if(key==="sport") return "sport";
+  if(key==="personnel") return "personnel";
+  if(key==="projet") return "projet";
+  return "autre";
 }
 
-function createCalendarEvent(eventItem){
-  const row = document.createElement("div");
-  row.className = "calendar-event";
+function createCalendarEvent(item,showDate){
+  const row=document.createElement("div");
+  row.className="calendar-event";
 
-  const dateBox = document.createElement("div");
-  dateBox.className = "calendar-date";
+  const info=document.createElement("div");
+  info.className="calendar-info";
 
-  const date = new Date(eventItem.date + "T12:00:00");
+  const title=document.createElement("strong");
+  title.textContent=item.title;
 
-  const day = document.createElement("strong");
-  day.textContent = Number.isNaN(date.getTime()) ? "—" : date.getDate();
+  const detail=document.createElement("small");
+  detail.textContent=showDate ? formatEventDate(item.date) : (item.category || "Autre");
 
-  const month = document.createElement("small");
-  month.textContent = Number.isNaN(date.getTime())
-    ? ""
-    : date.toLocaleDateString("fr-FR",{month:"short"});
-
-  dateBox.append(day,month);
-
-  const info = document.createElement("div");
-  info.className = "calendar-info";
-
-  const title = document.createElement("strong");
-  title.textContent = eventItem.title;
-
-  const detail = document.createElement("small");
-  detail.textContent = formatEventDate(eventItem.date);
-
-  const category = document.createElement("span");
-  category.className = "calendar-tag";
-  category.textContent = eventItem.category || "Autre";
+  const category=document.createElement("span");
+  category.className="calendar-tag";
+  category.textContent=item.category || "Autre";
 
   info.append(title,detail,category);
 
-  const remove = document.createElement("button");
-  remove.className = "calendar-delete";
-  remove.type = "button";
-  remove.textContent = "×";
+  const remove=document.createElement("button");
+  remove.className="calendar-delete";
+  remove.type="button";
+  remove.textContent="×";
   remove.setAttribute("aria-label","Supprimer cet événement");
-  remove.addEventListener("click",() => deleteEvent(eventItem.id));
+  remove.addEventListener("click",()=>deleteEvent(item.id));
 
-  row.append(dateBox,info,remove);
-
+  row.append(info,remove);
   return row;
 }
 
-function renderCalendar(){
-  const list = document.getElementById("calendar-list");
-  const homeList = document.getElementById("home-events");
+function renderMonth(){
+  const grid=document.getElementById("calendar-grid");
+  const title=document.getElementById("month-title");
+  grid.replaceChildren();
 
-  const sorted = [...data.events].sort((a,b) => {
-    return String(a.date).localeCompare(String(b.date));
+  title.textContent=displayedMonth.toLocaleDateString("fr-FR",{
+    month:"long",year:"numeric"
   });
 
-  document.getElementById("event-total").textContent =
-    sorted.length + " ÉVÉNEMENT" + (sorted.length>1 ? "S" : "");
+  const weekdays=["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"];
+  weekdays.forEach(day=>{
+    const label=document.createElement("div");
+    label.className="weekday";
+    label.textContent=day;
+    grid.appendChild(label);
+  });
+
+  const year=displayedMonth.getFullYear();
+  const month=displayedMonth.getMonth();
+  const firstDay=new Date(year,month,1);
+  const mondayOffset=(firstDay.getDay()+6)%7;
+  const daysInMonth=new Date(year,month+1,0).getDate();
+  const cellCount=Math.ceil((mondayOffset+daysInMonth)/7)*7;
+  const today=getLocalDate();
+
+  for(let i=0;i<cellCount;i++){
+    const date=new Date(year,month,1-mondayOffset+i);
+    const dateKey=[
+      date.getFullYear(),
+      String(date.getMonth()+1).padStart(2,"0"),
+      String(date.getDate()).padStart(2,"0")
+    ].join("-");
+
+    const dayEvents=data.events.filter(item=>item.date===dateKey);
+    const cell=document.createElement("button");
+    cell.type="button";
+    cell.className="day-cell";
+
+    if(date.getMonth()!==month) cell.classList.add("outside");
+    if(dateKey===today) cell.classList.add("today");
+    if(dateKey===selectedDate) cell.classList.add("selected");
+
+    const number=document.createElement("span");
+    number.className="day-number";
+    number.textContent=date.getDate();
+
+    const dots=document.createElement("span");
+    dots.className="day-dots";
+
+    const categories=[...new Set(dayEvents.map(item=>categoryClass(item.category)))].slice(0,4);
+    categories.forEach(category=>{
+      const dot=document.createElement("i");
+      dot.className="day-dot dot-"+category;
+      dots.appendChild(dot);
+    });
+
+    cell.append(number,dots);
+    cell.setAttribute("aria-label",formatEventDate(dateKey)+(dayEvents.length ? ", "+dayEvents.length+" événement(s)" : ""));
+
+    cell.addEventListener("click",()=>{
+      selectedDate=dateKey;
+      if(date.getMonth()!==displayedMonth.getMonth()){
+        displayedMonth=new Date(date.getFullYear(),date.getMonth(),1);
+      }
+      renderCalendar();
+    });
+
+    grid.appendChild(cell);
+  }
+}
+
+function renderSelectedDay(){
+  const list=document.getElementById("selected-day-events");
+  const title=document.getElementById("selected-day-title");
+  const total=document.getElementById("selected-event-total");
+  const date=parseDate(selectedDate);
+
+  title.textContent=date
+    ? date.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})
+    : "Événements du jour";
+
+  const events=data.events.filter(item=>item.date===selectedDate);
+  total.textContent=events.length+" ÉVÉNEMENT"+(events.length>1 ? "S" : "");
+  list.replaceChildren();
+
+  if(!events.length){
+    const empty=document.createElement("div");
+    empty.className="empty";
+    empty.textContent="Aucun événement prévu ce jour-là.";
+    list.appendChild(empty);
+    return;
+  }
+
+  events.forEach(item=>list.appendChild(createCalendarEvent(item,false)));
+}
+
+function renderAllEvents(){
+  const list=document.getElementById("calendar-list");
+  const sorted=[...data.events].sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+
+  document.getElementById("event-total").textContent=
+    sorted.length+" ÉVÉNEMENT"+(sorted.length>1 ? "S" : "");
 
   list.replaceChildren();
 
   if(!sorted.length){
-    const empty = document.createElement("div");
-    empty.className = "empty";
-    empty.textContent = "Aucun événement pour le moment. Ajoute ta première date !";
+    const empty=document.createElement("div");
+    empty.className="empty";
+    empty.textContent="Aucun événement pour le moment. Ajoute ta première date !";
+    list.appendChild(empty);
+    return;
+  }
+
+  sorted.forEach(item=>list.appendChild(createCalendarEvent(item,true)));
+}
+
+function renderHomeEvents(){
+  const list=document.getElementById("home-events");
+  const today=getLocalDate();
+  const upcoming=[...data.events]
+    .filter(item=>item.date>=today)
+    .sort((a,b)=>String(a.date).localeCompare(String(b.date)))
+    .slice(0,3);
+
+  list.replaceChildren();
+
+  if(!upcoming.length){
+    const empty=document.createElement("div");
+    empty.className="empty";
+    empty.textContent="Aucun événement à venir pour le moment.";
     list.appendChild(empty);
   }else{
-    const today = getLocalDate();
-
-    const upcoming = sorted.filter(item => item.date>=today);
-    const past = sorted.filter(item => item.date<today);
-
-    if(upcoming.length){
-      const label = document.createElement("div");
-      label.className = "calendar-section-label";
-      label.textContent = "À venir";
-      list.appendChild(label);
-
-      upcoming.forEach(item => list.appendChild(createCalendarEvent(item)));
-    }
-
-    if(past.length){
-      const label = document.createElement("div");
-      label.className = "calendar-section-label";
-      label.textContent = "Dates passées";
-      list.appendChild(label);
-
-      past.slice().reverse().forEach(item => {
-        list.appendChild(createCalendarEvent(item));
-      });
-    }
-  }
-
-  homeList.replaceChildren();
-
-  const today = getLocalDate();
-  const nextEvents = sorted.filter(item => item.date>=today).slice(0,3);
-
-  if(!nextEvents.length){
-    const empty = document.createElement("div");
-    empty.className = "empty";
-    empty.textContent = "Aucun événement à venir pour le moment.";
-    homeList.appendChild(empty);
-  }else{
-    nextEvents.forEach(item => {
-      homeList.appendChild(createCalendarEvent(item));
-    });
+    upcoming.forEach(item=>list.appendChild(createCalendarEvent(item,true)));
   }
 }
+
+function renderCalendar(){
+  renderMonth();
+  renderSelectedDay();
+  renderAllEvents();
+  renderHomeEvents();
+}
+
+document.getElementById("prev-month").addEventListener("click",()=>{
+  displayedMonth=new Date(displayedMonth.getFullYear(),displayedMonth.getMonth()-1,1);
+  renderCalendar();
+});
+
+document.getElementById("next-month").addEventListener("click",()=>{
+  displayedMonth=new Date(displayedMonth.getFullYear(),displayedMonth.getMonth()+1,1);
+  renderCalendar();
+});
+
+document.getElementById("go-today").addEventListener("click",()=>{
+  selectedDate=getLocalDate();
+  const today=new Date();
+  displayedMonth=new Date(today.getFullYear(),today.getMonth(),1);
+  renderCalendar();
+});
 
 /* SUPPRESSION DES ÉLÉMENTS */
 function removeItem(type,id){
   if(!["studies","sports"].includes(type)) return;
-
-  data[type] = data[type].filter(item => item.id!==id);
+  data[type]=data[type].filter(item=>item.id!==id);
   saveData();
 }
 
-/* AFFICHAGE */
+/* AFFICHAGE GÉNÉRAL */
 function render(){
-  const pending = data.tasks.filter(task => !task.done).length;
-  const done = data.tasks.filter(task => task.done).length;
-  const total = data.tasks.length;
-  const percent = total ? Math.round(done/total*100) : 0;
+  const pending=data.tasks.filter(task=>!task.done).length;
+  const done=data.tasks.filter(task=>task.done).length;
+  const total=data.tasks.length;
+  const percent=total ? Math.round(done/total*100) : 0;
 
-  document.getElementById("todo-count").textContent = pending;
-  document.getElementById("study-count").textContent = data.studies.length;
-  document.getElementById("sport-count").textContent = data.sports.length;
+  document.getElementById("todo-count").textContent=pending;
+  document.getElementById("study-count").textContent=data.studies.length;
+  document.getElementById("sport-count").textContent=data.sports.length;
+  document.getElementById("progress-label").textContent=percent+"%";
+  document.getElementById("progress-bar").style.width=percent+"%";
+  document.getElementById("task-total").textContent=total+" TÂCHE"+(total>1 ? "S" : "");
 
-  document.getElementById("progress-label").textContent = percent+"%";
-  document.getElementById("progress-bar").style.width = percent+"%";
-
-  document.getElementById("task-total").textContent =
-    total+" TÂCHE"+(total>1 ? "S" : "");
-
-  const taskHTML = task => {
-    const id = safeText(task.id);
-
+  const taskHTML=task=>{
+    const id=safeText(task.id);
     return `<div class="task-row">
-      <input type="checkbox" ${task.done ? "checked" : ""}
-        onchange="toggleTask('${id}')">
+      <input type="checkbox" ${task.done ? "checked" : ""} onchange="toggleTask('${id}')">
       <span class="task-name ${task.done ? "done" : ""}">${safeText(task.title)}</span>
       <span class="task-category">${safeText(task.category || "Personnel")}</span>
       <button class="delete" onclick="deleteTask('${id}')" aria-label="Supprimer">×</button>
     </div>`;
   };
 
-  document.getElementById("task-list").innerHTML =
-    data.tasks.length
-      ? data.tasks.map(taskHTML).join("")
-      : '<div class="empty">Aucune tâche. Ajoute ta première mission !</div>';
+  document.getElementById("task-list").innerHTML=
+    data.tasks.length ? data.tasks.map(taskHTML).join("") :
+    '<div class="empty">Aucune tâche. Ajoute ta première mission !</div>';
 
-  document.getElementById("home-tasks").innerHTML =
-    data.tasks.filter(task => !task.done).slice(0,5).map(taskHTML).join("")
-    || '<div class="empty">Tout est à jour. Tu peux profiter de ton temps !</div>';
+  document.getElementById("home-tasks").innerHTML=
+    data.tasks.filter(task=>!task.done).slice(0,5).map(taskHTML).join("") ||
+    '<div class="empty">Tout est à jour. Tu peux profiter de ton temps !</div>';
 
-  document.getElementById("study-list").innerHTML =
-    data.studies.map(item => `
+  document.getElementById("study-list").innerHTML=
+    data.studies.map(item=>`
       <div class="item">
         <div><strong>${safeText(item.title)}</strong><small>À réviser</small></div>
         <button class="delete" onclick="removeItem('studies','${safeText(item.id)}')">×</button>
       </div>
-    `).join("")
-    || '<div class="empty">Ajoute ta première matière ou ton premier chapitre.</div>';
+    `).join("") ||
+    '<div class="empty">Ajoute ta première matière ou ton premier chapitre.</div>';
 
-  document.getElementById("sport-list").innerHTML =
-    data.sports.map(item => `
+  document.getElementById("sport-list").innerHTML=
+    data.sports.map(item=>`
       <div class="item">
         <div><strong>${safeText(item.title)}</strong><small>Séance du ${safeText(item.date || "")}</small></div>
         <button class="delete" onclick="removeItem('sports','${safeText(item.id)}')">×</button>
       </div>
-    `).join("")
-    || '<div class="empty">Tes séances enregistrées apparaîtront ici.</div>';
+    `).join("") ||
+    '<div class="empty">Tes séances enregistrées apparaîtront ici.</div>';
 
   renderCalendar();
 }
 
-/* EXPORT DES DONNÉES */
-document.getElementById("export-btn").addEventListener("click",() => {
-  const blob = new Blob([JSON.stringify(data,null,2)],{
-    type:"application/json"
-  });
-
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-
-  link.href = url;
-  link.download = "life-os-backup.json";
+/* EXPORT */
+document.getElementById("export-btn").addEventListener("click",()=>{
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+  link.href=url;
+  link.download="life-os-backup.json";
   link.click();
-
-  setTimeout(() => URL.revokeObjectURL(url),1000);
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
 
-/* IMPORT DES DONNÉES */
-document.getElementById("import-btn").addEventListener("click",() => {
+/* IMPORT */
+document.getElementById("import-btn").addEventListener("click",()=>{
   document.getElementById("import-file").click();
 });
 
-document.getElementById("import-file").addEventListener("change",async event => {
-  const file = event.target.files[0];
-
+document.getElementById("import-file").addEventListener("change",async event=>{
+  const file=event.target.files[0];
   if(!file) return;
 
   try{
-    const imported = JSON.parse(await file.text());
+    const imported=JSON.parse(await file.text());
 
     if(!imported ||
        !Array.isArray(imported.tasks) ||
@@ -831,11 +979,9 @@ document.getElementById("import-file").addEventListener("change",async event => 
       throw new Error("Format invalide");
     }
 
-    if(!confirm("Importer cette sauvegarde et remplacer les données actuelles ?")){
-      return;
-    }
+    if(!confirm("Importer cette sauvegarde et remplacer les données actuelles ?")) return;
 
-    data = {
+    data={
       tasks:normalizeItems(imported.tasks),
       studies:normalizeItems(imported.studies),
       sports:normalizeItems(imported.sports),
@@ -848,20 +994,16 @@ document.getElementById("import-file").addEventListener("change",async event => 
     alert("Fichier invalide ou incompatible.");
   }
 
-  event.target.value = "";
+  event.target.value="";
 });
 
-/* DATE DU JOUR ET DÉMARRAGE */
-document.getElementById("today").textContent =
-  new Date().toLocaleDateString("fr-FR",{
-    weekday:"short",
-    day:"numeric",
-    month:"short"
-  });
+/* DATE ET DÉMARRAGE */
+document.getElementById("today").textContent=new Date().toLocaleDateString("fr-FR",{
+  weekday:"short",day:"numeric",month:"short"
+});
 
 loadData();
 render();
 </script>
-
 </body>
 </html>
