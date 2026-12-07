@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -133,6 +132,39 @@ h1{font-size:29px;letter-spacing:-1px;margin:8px 0}
 .habit-summary{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
 .habit-summary strong{font-size:22px}
 .habit-summary span{font-size:11px;color:var(--muted)}
+
+/* Nouvel espace études */
+.study-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:17px}
+.study-stat{background:#14151d;border:1px solid var(--border);border-radius:12px;padding:13px}
+.study-stat strong{font-size:21px;display:block}
+.study-stat span{font-size:10px;color:var(--muted);display:block;margin-top:4px}
+.study-section{margin-bottom:17px}
+.study-subject{background:#14151d;border:1px solid var(--border);border-radius:13px;padding:15px;margin-bottom:10px}
+.study-subject-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.study-subject-name{font-size:13px;font-weight:700}
+.study-subject-meta{font-size:10px;color:var(--muted);margin-top:5px}
+.study-chapter{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--border);margin-top:10px}
+.study-chapter input{accent-color:var(--accent);width:16px;height:16px}
+.study-chapter span{font-size:12px;flex:1}
+.study-chapter.done span{text-decoration:line-through;color:var(--muted)}
+.study-badge{display:inline-block;background:#29223b;color:#cbbaff;border-radius:7px;padding:5px 8px;font-size:10px}
+.study-evaluation{border:1px solid #35445a;background:#151c27;border-radius:12px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.study-evaluation strong{font-size:13px}
+.study-evaluation small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.study-sheet,.study-quiz{background:#14151d;border:1px solid var(--border);border-radius:12px;padding:15px;margin-bottom:10px}
+.study-sheet h4,.study-quiz h4{font-size:13px;margin:0 0 7px}
+.study-sheet p{font-size:12px;color:#c4c3ce;line-height:1.7;white-space:pre-wrap;margin:10px 0}
+.study-sheet-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.study-sheet-actions button{font-size:10px;padding:7px 9px}
+.study-quiz-option{display:flex;align-items:flex-start;gap:8px;padding:9px 10px;border:1px solid var(--border);border-radius:9px;margin:7px 0;font-size:12px;color:#d3d1dc}
+.study-quiz-option input{accent-color:var(--accent);margin-top:2px}
+.quiz-feedback{font-size:11px;margin-top:10px;padding:9px;border-radius:8px}
+.quiz-feedback.correct{background:#183027;color:var(--green)}
+.quiz-feedback.incorrect{background:#33232a;color:#f0a2b7}
+.study-form-grid{display:grid;gap:10px}
+.study-form-grid.two{grid-template-columns:1fr 1fr}
+.study-divider{height:1px;background:var(--border);margin:18px 0}
+.study-help{font-size:11px;color:var(--muted);line-height:1.6;margin:10px 0 0}
 .footer-note{font-size:10px;color:#666979;text-align:center;margin-top:35px}
 
 @media(max-width:850px){
@@ -165,6 +197,9 @@ h1{font-size:29px;letter-spacing:-1px;margin:8px 0}
   .calendar-toolbar{flex-wrap:wrap}
   .month-title{font-size:17px}
   .calendar-legend{gap:9px}
+  .study-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .study-form-grid.two{grid-template-columns:1fr}
+  .study-evaluation{align-items:flex-start}
 }
 </style>
 </head>
@@ -233,12 +268,17 @@ h1{font-size:29px;letter-spacing:-1px;margin:8px 0}
     <div class="card">
       <div class="card-head"><span class="card-title">Cours enregistrés</span><span class="card-icon">▤</span></div>
       <div class="metric" id="study-count">0</div>
-      <div class="metric-label">Matières ou chapitres</div>
+      <div class="metric-label">Matières, chapitres et anciennes notes</div>
     </div>
     <div class="card">
       <div class="card-head"><span class="card-title">Séances sport</span><span class="card-icon">◈</span></div>
       <div class="metric" id="sport-count">0</div>
       <div class="metric-label">Séances enregistrées</div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="card-title">Contrôles à venir</span><span class="card-icon">▣</span></div>
+      <div class="metric" id="evaluation-count">0</div>
+      <div class="metric-label">Évaluations programmées</div>
     </div>
   </div>
   <div class="content-grid">
@@ -316,7 +356,7 @@ h1{font-size:29px;letter-spacing:-1px;margin:8px 0}
     <div class="panel-heading"><h3 class="section-title">Ajouter un événement</h3></div>
     <form id="calendar-form">
       <div style="display:grid;gap:11px">
-        <input class="input" id="calendar-title" placeholder="Ex. Contrôle de mathématiques" required>
+        <input class="input" id="calendar-title" placeholder="Ex. Rendez-vous, sortie..." required>
         <input class="input" id="calendar-date" type="date" required>
         <select class="input" id="calendar-category">
           <option>Études</option><option>Sport</option><option>Personnel</option><option>Projet</option><option>Autre</option>
@@ -419,19 +459,145 @@ h1{font-size:29px;letter-spacing:-1px;margin:8px 0}
   <p class="subtitle">Les coches sont enregistrées par date. Chaque nouvelle journée commence avec une nouvelle liste à cocher, sans effacer ton historique.</p>
 </section>
 
-<!-- ÉTUDES -->
+<!-- ÉTUDES : NOUVEL ESPACE COMPLET -->
 <section class="page" id="study">
-  <div class="panel">
-    <div class="panel-heading"><h3 class="section-title">Mon espace études</h3></div>
+  <div class="hero">
+    <div class="eyebrow">TON ESPACE DE RÉVISION</div>
+    <h2>Travaille tes cours avec méthode.</h2>
+    <p>Organise tes matières, tes chapitres, tes contrôles, tes fiches et tes quiz au même endroit.</p>
+    <span class="hero-tag">▤ Ton espace de travail scolaire.</span>
+  </div>
+
+  <div class="study-stats">
+    <div class="study-stat"><strong id="study-subject-count">0</strong><span>Matières</span></div>
+    <div class="study-stat"><strong id="study-chapter-count">0</strong><span>Chapitres</span></div>
+    <div class="study-stat"><strong id="study-sheet-count">0</strong><span>Fiches</span></div>
+    <div class="study-stat"><strong id="study-quiz-count">0</strong><span>Quiz</span></div>
+  </div>
+
+  <!-- MATIÈRES -->
+  <div class="panel study-section">
+    <div class="panel-heading">
+      <h3 class="section-title">① Mes matières</h3>
+      <span class="eyebrow" id="subject-total">0 MATIÈRE</span>
+    </div>
+    <form id="subject-form">
+      <div class="form-row">
+        <input class="input" id="subject-input" placeholder="Ex. Mathématiques, Français, Anglais..." required>
+        <button class="btn">Créer une matière +</button>
+      </div>
+    </form>
+    <div id="subject-list"></div>
+  </div>
+
+  <!-- CHAPITRES -->
+  <div class="panel study-section">
+    <div class="panel-heading">
+      <h3 class="section-title">② Mes chapitres</h3>
+      <span class="eyebrow" id="chapter-total">0 CHAPITRE</span>
+    </div>
+    <form id="chapter-form">
+      <div class="study-form-grid">
+        <select class="input" id="chapter-subject" required>
+          <option value="">Choisir une matière</option>
+        </select>
+        <div class="form-row" style="margin:0">
+          <input class="input" id="chapter-input" placeholder="Ex. Les fractions, La poésie..." required>
+          <button class="btn" id="chapter-submit">Ajouter le chapitre +</button>
+        </div>
+      </div>
+    </form>
+    <p class="study-help">Coche un chapitre quand tu as terminé de le réviser. Tu peux suivre ta progression matière par matière.</p>
+    <div id="chapter-list" style="margin-top:15px"></div>
+  </div>
+
+  <!-- ÉVALUATIONS -->
+  <div class="panel study-section">
+    <div class="panel-heading">
+      <h3 class="section-title">③ Mes évaluations à venir</h3>
+      <span class="eyebrow" id="evaluation-total">0 CONTRÔLE</span>
+    </div>
+    <form id="evaluation-form">
+      <div class="study-form-grid">
+        <input class="input" id="evaluation-title" placeholder="Ex. Contrôle sur les fractions" required>
+        <div class="study-form-grid two">
+          <select class="input" id="evaluation-subject" required>
+            <option value="">Choisir une matière</option>
+          </select>
+          <input class="input" id="evaluation-date" type="date" required>
+        </div>
+        <button class="btn">Ajouter l'évaluation +</button>
+      </div>
+    </form>
+    <p class="study-help">Tes évaluations apparaîtront automatiquement dans ton calendrier et dans tes prochains événements sur l'accueil.</p>
+    <div id="evaluation-list" style="margin-top:15px"></div>
+  </div>
+
+  <!-- FICHES -->
+  <div class="panel study-section">
+    <div class="panel-heading">
+      <h3 class="section-title">④ Mes fiches de révision</h3>
+      <span class="eyebrow" id="sheet-total">0 FICHE</span>
+    </div>
+    <form id="sheet-form">
+      <div class="study-form-grid">
+        <input class="input" id="sheet-title" placeholder="Titre de la fiche. Ex. Les fractions" required>
+        <select class="input" id="sheet-subject" required>
+          <option value="">Choisir une matière</option>
+        </select>
+        <textarea class="input" id="sheet-content" rows="5" placeholder="Écris ici ton résumé, les définitions, les formules et les points importants..." required></textarea>
+        <button class="btn">Enregistrer ma fiche +</button>
+      </div>
+    </form>
+    <div class="study-divider"></div>
+    <div id="sheet-list"></div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="panel study-section">
+    <div class="panel-heading">
+      <h3 class="section-title">⑤ Mes quiz</h3>
+      <span class="eyebrow" id="quiz-total">0 QUIZ</span>
+    </div>
+    <form id="quiz-form">
+      <div class="study-form-grid">
+        <select class="input" id="quiz-subject" required>
+          <option value="">Choisir une matière</option>
+        </select>
+        <input class="input" id="quiz-question" placeholder="Écris ta question..." required>
+        <input class="input" id="quiz-option-0" placeholder="Réponse A" required>
+        <input class="input" id="quiz-option-1" placeholder="Réponse B" required>
+        <input class="input" id="quiz-option-2" placeholder="Réponse C" required>
+        <input class="input" id="quiz-option-3" placeholder="Réponse D" required>
+        <select class="input" id="quiz-correct" required>
+          <option value="0">La bonne réponse est A</option>
+          <option value="1">La bonne réponse est B</option>
+          <option value="2">La bonne réponse est C</option>
+          <option value="3">La bonne réponse est D</option>
+        </select>
+        <button class="btn">Créer mon quiz +</button>
+      </div>
+    </form>
+    <p class="study-help">Crée tes propres questions pour t'entraîner. Sélectionne une réponse puis appuie sur « Vérifier ».</p>
+    <div class="study-divider"></div>
+    <div id="quiz-list"></div>
+  </div>
+
+  <!-- ANCIENNES NOTES -->
+  <div class="panel study-section">
+    <div class="panel-heading">
+      <h3 class="section-title">Anciennes notes et cours rapides</h3>
+      <span class="eyebrow">CONSERVÉ DE LA VERSION 0.4</span>
+    </div>
     <form id="study-form">
       <div class="form-row">
         <input class="input" id="study-input" placeholder="Ex. Mathématiques — Chapitre 2" required>
-        <button class="btn">Ajouter un cours +</button>
+        <button class="btn">Ajouter une note +</button>
       </div>
     </form>
     <div id="study-list"></div>
+    <p class="study-help">Tes anciennes notes de la version précédente restent ici. Tu peux continuer à les utiliser comme avant.</p>
   </div>
-  <p class="subtitle">Cette première version te permet de noter les matières et chapitres à travailler. Les fiches et quiz viendront ensuite.</p>
 </section>
 
 <!-- SPORT -->
@@ -474,7 +640,7 @@ h1{font-size:29px;letter-spacing:-1px;margin:8px 0}
   </div>
 </div>
 
-<div class="footer-note">LIFE OS · VERSION 0.4 · TES DONNÉES RESTENT SUR CET APPAREIL</div>
+<div class="footer-note">LIFE OS · VERSION 0.5 · TES DONNÉES RESTENT SUR CET APPAREIL</div>
 </main>
 </div>
 
@@ -494,8 +660,11 @@ const KEY = "life-os-v01";
 
 let data = {
   tasks:[],studies:[],sports:[],events:[],
-  goals:[],habits:[]
+  goals:[],habits:[],
+  subjects:[],chapters:[],evaluations:[],sheets:[],quizzes:[]
 };
+
+let quizFeedback = {};
 
 function makeId(){
   if(window.crypto && crypto.randomUUID) return crypto.randomUUID();
@@ -511,37 +680,65 @@ function normalizeItems(items){
   })).filter(item=>item.title);
 }
 
+function validNumber(value,fallback){
+  const number=Number(value);
+  return Number.isFinite(number) && number>0 ? Math.floor(number) : fallback;
+}
+
+function normalizeData(parsed){
+  return {
+    tasks:normalizeItems(parsed.tasks),
+    studies:normalizeItems(parsed.studies),
+    sports:normalizeItems(parsed.sports),
+    events:normalizeItems(parsed.events),
+    goals:normalizeItems(parsed.goals).map(goal=>({
+      ...goal,
+      target:validNumber(goal.target,10),
+      current:Math.max(0,Number(goal.current)||0)
+    })),
+    habits:normalizeItems(parsed.habits).map(habit=>({
+      ...habit,
+      completedDates:Array.isArray(habit.completedDates)
+        ? habit.completedDates.filter(date=>typeof date==="string")
+        : []
+    })),
+    subjects:normalizeItems(parsed.subjects),
+    chapters:normalizeItems(parsed.chapters).map(chapter=>({
+      ...chapter,
+      subjectId:String(chapter.subjectId || ""),
+      done:Boolean(chapter.done)
+    })),
+    evaluations:normalizeItems(parsed.evaluations).map(item=>({
+      ...item,
+      subjectId:String(item.subjectId || ""),
+      date:String(item.date || "")
+    })),
+    sheets:normalizeItems(parsed.sheets).map(item=>({
+      ...item,
+      subjectId:String(item.subjectId || ""),
+      content:String(item.content || "")
+    })),
+    quizzes:normalizeItems(parsed.quizzes).map(item=>({
+      ...item,
+      subjectId:String(item.subjectId || ""),
+      options:Array.isArray(item.options)
+        ? item.options.slice(0,4).map(option=>String(option))
+        : [],
+      correct:Number.isInteger(Number(item.correct)) ? Number(item.correct) : 0
+    }))
+  };
+}
+
 function loadData(){
   try{
     const saved=localStorage.getItem(KEY);
     if(saved){
       const parsed=JSON.parse(saved);
-      data={
-        tasks:normalizeItems(parsed.tasks),
-        studies:normalizeItems(parsed.studies),
-        sports:normalizeItems(parsed.sports),
-        events:normalizeItems(parsed.events),
-        goals:normalizeItems(parsed.goals).map(goal=>({
-          ...goal,
-          target:validNumber(goal.target,10),
-          current:validNumber(goal.current,0)
-        })),
-        habits:normalizeItems(parsed.habits).map(habit=>({
-          ...habit,
-          completedDates:Array.isArray(habit.completedDates)
-            ? habit.completedDates.filter(date=>typeof date==="string")
-            : []
-        }))
-      };
+      data=normalizeData(parsed || {});
     }
   }catch(error){
     console.warn("Sauvegarde locale illisible.");
   }
-}
-
-function validNumber(value,fallback){
-  const number=Number(value);
-  return Number.isFinite(number) && number>0 ? Math.floor(number) : fallback;
 }
 
 function saveData(){
@@ -565,7 +762,7 @@ const pages={
   calendar:["Calendrier","Toutes tes dates importantes au même endroit."],
   goals:["Mes objectifs","Définis tes objectifs et suis tes progrès."],
   habits:["Mes habitudes","Construis tes routines à ton rythme."],
-  study:["Études","Tes matières et tes révisions."],
+  study:["Études","Tes matières, tes chapitres et tes révisions."],
   sport:["Sport","Garde une trace de tes activités."],
   projects:["Projets partagés","Travaille avec ton ami."]
 };
@@ -696,7 +893,7 @@ function habitDoneToday(habit){
     habit.completedDates.includes(getLocalDate());
 }
 
-/* ÉTUDES */
+/* ANCIENNES NOTES D'ÉTUDES : CONSERVÉES */
 document.getElementById("study-form").addEventListener("submit",event=>{
   event.preventDefault();
   const input=document.getElementById("study-input");
@@ -744,9 +941,577 @@ function formatEventDate(dateString){
   });
 }
 
+/* NOUVEL ESPACE ÉTUDES */
+
+/* Matières */
+document.getElementById("subject-form").addEventListener("submit",event=>{
+  event.preventDefault();
+  const input=document.getElementById("subject-input");
+  const title=input.value.trim();
+  if(!title) return;
+
+  const alreadyExists=data.subjects.some(subject=>
+    subject.title.toLocaleLowerCase()===title.toLocaleLowerCase()
+  );
+
+  if(alreadyExists){
+    alert("Cette matière existe déjà.");
+    return;
+  }
+
+  data.subjects.unshift({id:makeId(),title});
+  input.value="";
+  saveData();
+});
+
+function deleteSubject(id){
+  const subject=data.subjects.find(item=>item.id===id);
+  if(!subject) return;
+
+  const confirmed=confirm(
+    "Supprimer la matière « "+subject.title+" » et les chapitres, évaluations, fiches et quiz qui lui sont associés ?"
+  );
+  if(!confirmed) return;
+
+  data.subjects=data.subjects.filter(item=>item.id!==id);
+  data.chapters=data.chapters.filter(item=>item.subjectId!==id);
+  data.evaluations=data.evaluations.filter(item=>item.subjectId!==id);
+  data.sheets=data.sheets.filter(item=>item.subjectId!==id);
+  data.quizzes=data.quizzes.filter(item=>item.subjectId!==id);
+  saveData();
+}
+
+function getSubjectName(id){
+  const subject=data.subjects.find(item=>item.id===id);
+  return subject ? subject.title : "Matière supprimée";
+}
+
+/* Mise à jour des listes de matières */
+function updateSubjectSelects(){
+  const selectIds=[
+    "chapter-subject",
+    "evaluation-subject",
+    "sheet-subject",
+    "quiz-subject"
+  ];
+
+  selectIds.forEach(selectId=>{
+    const select=document.getElementById(selectId);
+    const previousValue=select.value;
+    select.replaceChildren();
+
+    const placeholder=document.createElement("option");
+    placeholder.value="";
+    placeholder.textContent=data.subjects.length
+      ? "Choisir une matière"
+      : "Crée d'abord une matière";
+    select.appendChild(placeholder);
+
+    data.subjects.forEach(subject=>{
+      const option=document.createElement("option");
+      option.value=subject.id;
+      option.textContent=subject.title;
+      select.appendChild(option);
+    });
+
+    if(data.subjects.some(subject=>subject.id===previousValue)){
+      select.value=previousValue;
+    }
+  });
+}
+
+/* Chapitres */
+document.getElementById("chapter-form").addEventListener("submit",event=>{
+  event.preventDefault();
+
+  const subjectId=document.getElementById("chapter-subject").value;
+  const input=document.getElementById("chapter-input");
+  const title=input.value.trim();
+
+  if(!subjectId){
+    alert("Choisis d'abord une matière.");
+    return;
+  }
+  if(!title) return;
+
+  data.chapters.unshift({
+    id:makeId(),
+    title,
+    subjectId,
+    done:false
+  });
+
+  input.value="";
+  saveData();
+});
+
+function toggleChapter(id){
+  const chapter=data.chapters.find(item=>item.id===id);
+  if(!chapter) return;
+  chapter.done=!chapter.done;
+  saveData();
+}
+
+function deleteChapter(id){
+  data.chapters=data.chapters.filter(item=>item.id!==id);
+  saveData();
+}
+
+/* Évaluations */
+document.getElementById("evaluation-form").addEventListener("submit",event=>{
+  event.preventDefault();
+
+  const title=document.getElementById("evaluation-title").value.trim();
+  const subjectId=document.getElementById("evaluation-subject").value;
+  const date=document.getElementById("evaluation-date").value;
+
+  if(!title || !subjectId || !date){
+    alert("Complète le titre, la matière et la date de l'évaluation.");
+    return;
+  }
+
+  if(!parseDate(date)){
+    alert("Choisis une date valide.");
+    return;
+  }
+
+  data.evaluations.push({
+    id:makeId(),
+    title,
+    subjectId,
+    date
+  });
+
+  data.evaluations.sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+  document.getElementById("evaluation-form").reset();
+  saveData();
+});
+
+function deleteEvaluation(id){
+  data.evaluations=data.evaluations.filter(item=>item.id!==id);
+  saveData();
+}
+
+/* Fiches de révision */
+document.getElementById("sheet-form").addEventListener("submit",event=>{
+  event.preventDefault();
+
+  const title=document.getElementById("sheet-title").value.trim();
+  const subjectId=document.getElementById("sheet-subject").value;
+  const content=document.getElementById("sheet-content").value.trim();
+
+  if(!title || !subjectId || !content){
+    alert("Complète le titre, la matière et le contenu de ta fiche.");
+    return;
+  }
+
+  data.sheets.unshift({
+    id:makeId(),
+    title,
+    subjectId,
+    content,
+    updatedAt:getLocalDate()
+  });
+
+  document.getElementById("sheet-form").reset();
+  saveData();
+});
+
+function editSheet(id){
+  const sheet=data.sheets.find(item=>item.id===id);
+  if(!sheet) return;
+
+  const newTitle=prompt("Modifier le titre de la fiche :",sheet.title);
+  if(newTitle===null) return;
+  if(!newTitle.trim()){
+    alert("Le titre ne peut pas être vide.");
+    return;
+  }
+
+  const newContent=prompt("Modifier le contenu de la fiche :",sheet.content);
+  if(newContent===null) return;
+  if(!newContent.trim()){
+    alert("Le contenu ne peut pas être vide.");
+    return;
+  }
+
+  sheet.title=newTitle.trim();
+  sheet.content=newContent.trim();
+  sheet.updatedAt=getLocalDate();
+  saveData();
+}
+
+function deleteSheet(id){
+  data.sheets=data.sheets.filter(item=>item.id!==id);
+  saveData();
+}
+
+/* Quiz */
+document.getElementById("quiz-form").addEventListener("submit",event=>{
+  event.preventDefault();
+
+  const subjectId=document.getElementById("quiz-subject").value;
+  const question=document.getElementById("quiz-question").value.trim();
+  const options=[
+    document.getElementById("quiz-option-0").value.trim(),
+    document.getElementById("quiz-option-1").value.trim(),
+    document.getElementById("quiz-option-2").value.trim(),
+    document.getElementById("quiz-option-3").value.trim()
+  ];
+  const correct=Number(document.getElementById("quiz-correct").value);
+
+  if(!subjectId){
+    alert("Choisis une matière pour ce quiz.");
+    return;
+  }
+
+  if(!question || options.some(option=>!option)){
+    alert("Complète la question et les quatre réponses.");
+    return;
+  }
+
+  data.quizzes.unshift({
+    id:makeId(),
+    title:question,
+    subjectId,
+    options,
+    correct
+  });
+
+  document.getElementById("quiz-form").reset();
+  quizFeedback={};
+  saveData();
+});
+
+function checkQuiz(id){
+  const quiz=data.quizzes.find(item=>item.id===id);
+  if(!quiz) return;
+
+  const selected=document.querySelector('input[name="quiz-'+id+'"]:checked');
+  if(!selected){
+    quizFeedback[id]={type:"incorrect",message:"Choisis une réponse avant de vérifier."};
+    renderStudy();
+    return;
+  }
+
+  const answer=Number(selected.value);
+  if(answer===Number(quiz.correct)){
+    quizFeedback[id]={type:"correct",message:"Bonne réponse ! Bien joué."};
+  }else{
+    const correctText=quiz.options[Number(quiz.correct)] || "";
+    quizFeedback[id]={
+      type:"incorrect",
+      message:"Pas tout à fait. La bonne réponse était : "+correctText
+    };
+  }
+  renderStudy();
+}
+
+function deleteQuiz(id){
+  data.quizzes=data.quizzes.filter(item=>item.id!==id);
+  delete quizFeedback[id];
+  saveData();
+}
+
+/* AFFICHAGE DES ÉTUDES */
+function renderStudy(){
+  updateSubjectSelects();
+
+  const subjectList=document.getElementById("subject-list");
+  const chapterList=document.getElementById("chapter-list");
+  const evaluationList=document.getElementById("evaluation-list");
+  const sheetList=document.getElementById("sheet-list");
+  const quizList=document.getElementById("quiz-list");
+
+  document.getElementById("study-subject-count").textContent=data.subjects.length;
+  document.getElementById("study-chapter-count").textContent=data.chapters.length;
+  document.getElementById("study-sheet-count").textContent=data.sheets.length;
+  document.getElementById("study-quiz-count").textContent=data.quizzes.length;
+
+  document.getElementById("subject-total").textContent=
+    data.subjects.length+" MATIÈRE"+(data.subjects.length>1 ? "S" : "");
+  document.getElementById("chapter-total").textContent=
+    data.chapters.length+" CHAPITRE"+(data.chapters.length>1 ? "S" : "");
+  document.getElementById("evaluation-total").textContent=
+    data.evaluations.length+" CONTRÔLE"+(data.evaluations.length>1 ? "S" : "");
+  document.getElementById("sheet-total").textContent=
+    data.sheets.length+" FICHE"+(data.sheets.length>1 ? "S" : "");
+  document.getElementById("quiz-total").textContent=
+    data.quizzes.length+" QUIZ";
+
+  /* Liste des matières */
+  subjectList.replaceChildren();
+
+  if(!data.subjects.length){
+    const empty=document.createElement("div");
+    empty.className="empty";
+    empty.textContent="Aucune matière pour le moment. Ajoute par exemple Maths, Français ou Anglais.";
+    subjectList.appendChild(empty);
+  }else{
+    data.subjects.forEach(subject=>{
+      const chapters=data.chapters.filter(chapter=>chapter.subjectId===subject.id);
+      const completed=chapters.filter(chapter=>chapter.done).length;
+      const card=document.createElement("div");
+      card.className="study-subject";
+
+      const top=document.createElement("div");
+      top.className="study-subject-top";
+
+      const info=document.createElement("div");
+      const name=document.createElement("div");
+      name.className="study-subject-name";
+      name.textContent=subject.title;
+
+      const meta=document.createElement("div");
+      meta.className="study-subject-meta";
+      meta.textContent=chapters.length
+        ? completed+" chapitre(s) terminé(s) sur "+chapters.length
+        : "Aucun chapitre pour le moment";
+
+      info.append(name,meta);
+
+      const remove=document.createElement("button");
+      remove.type="button";
+      remove.className="delete";
+      remove.textContent="×";
+      remove.setAttribute("aria-label","Supprimer cette matière");
+      remove.addEventListener("click",()=>deleteSubject(subject.id));
+
+      top.append(info,remove);
+      card.appendChild(top);
+
+      if(chapters.length){
+        const bar=document.createElement("div");
+        bar.className="progress";
+        bar.style.marginTop="12px";
+        const fill=document.createElement("span");
+        fill.style.width=Math.round(completed/chapters.length*100)+"%";
+        bar.appendChild(fill);
+        card.appendChild(bar);
+      }
+
+      subjectList.appendChild(card);
+    });
+  }
+
+  /* Liste des chapitres groupés par matière */
+  chapterList.replaceChildren();
+
+  if(!data.chapters.length){
+    const empty=document.createElement("div");
+    empty.className="empty";
+    empty.textContent="Tes chapitres apparaîtront ici une fois que tu en auras ajouté.";
+    chapterList.appendChild(empty);
+  }else{
+    data.subjects.forEach(subject=>{
+      const chapters=data.chapters.filter(chapter=>chapter.subjectId===subject.id);
+      if(!chapters.length) return;
+
+      const heading=document.createElement("div");
+      heading.className="calendar-section-label";
+      heading.textContent=subject.title;
+      chapterList.appendChild(heading);
+
+      chapters.forEach(chapter=>{
+        const row=document.createElement("div");
+        row.className="study-chapter"+(chapter.done ? " done" : "");
+
+        const checkbox=document.createElement("input");
+        checkbox.type="checkbox";
+        checkbox.checked=chapter.done;
+        checkbox.setAttribute("aria-label","Chapitre terminé");
+        checkbox.addEventListener("change",()=>toggleChapter(chapter.id));
+
+        const name=document.createElement("span");
+        name.textContent=chapter.title;
+
+        const remove=document.createElement("button");
+        remove.type="button";
+        remove.className="delete";
+        remove.textContent="×";
+        remove.setAttribute("aria-label","Supprimer ce chapitre");
+        remove.addEventListener("click",()=>deleteChapter(chapter.id));
+
+        row.append(checkbox,name,remove);
+        chapterList.appendChild(row);
+      });
+    });
+
+    const orphanChapters=data.chapters.filter(chapter=>
+      !data.subjects.some(subject=>subject.id===chapter.subjectId)
+    );
+
+    orphanChapters.forEach(chapter=>{
+      const row=document.createElement("div");
+      row.className="study-chapter";
+      const name=document.createElement("span");
+      name.textContent=chapter.title+" — matière non trouvée";
+      const remove=document.createElement("button");
+      remove.type="button";
+      remove.className="delete";
+      remove.textContent="×";
+      remove.addEventListener("click",()=>deleteChapter(chapter.id));
+      row.append(name,remove);
+      chapterList.appendChild(row);
+    });
+  }
+
+  /* Évaluations */
+  evaluationList.replaceChildren();
+  const sortedEvaluations=[...data.evaluations].sort((a,b)=>
+    String(a.date).localeCompare(String(b.date))
+  );
+
+  if(!sortedEvaluations.length){
+    const empty=document.createElement("div");
+    empty.className="empty";
+    empty.textContent="Aucun contrôle programmé. Ajoute une évaluation pour la retrouver aussi dans ton calendrier.";
+    evaluationList.appendChild(empty);
+  }else{
+    sortedEvaluations.forEach(item=>{
+      const row=document.createElement("div");
+      row.className="study-evaluation";
+
+      const info=document.createElement("div");
+      const title=document.createElement("strong");
+      title.textContent=item.title;
+
+      const detail=document.createElement("small");
+      detail.textContent=getSubjectName(item.subjectId)+" · "+formatEventDate(item.date);
+
+      info.append(title,detail);
+
+      const remove=document.createElement("button");
+      remove.type="button";
+      remove.className="delete";
+      remove.textContent="×";
+      remove.setAttribute("aria-label","Supprimer cette évaluation");
+      remove.addEventListener("click",()=>deleteEvaluation(item.id));
+
+      row.append(info,remove);
+      evaluationList.appendChild(row);
+    });
+  }
+
+  /* Fiches */
+  sheetList.replaceChildren();
+
+  if(!data.sheets.length){
+    const empty=document.createElement("div");
+    empty.className="empty";
+    empty.textContent="Aucune fiche pour le moment. Crée ta première fiche de révision ci-dessus.";
+    sheetList.appendChild(empty);
+  }else{
+    data.sheets.forEach(sheet=>{
+      const card=document.createElement("div");
+      card.className="study-sheet";
+
+      const title=document.createElement("h4");
+      title.textContent=sheet.title;
+
+      const badge=document.createElement("span");
+      badge.className="study-badge";
+      badge.textContent=getSubjectName(sheet.subjectId);
+
+      const content=document.createElement("p");
+      content.textContent=sheet.content;
+
+      const actions=document.createElement("div");
+      actions.className="study-sheet-actions";
+
+      const edit=document.createElement("button");
+      edit.type="button";
+      edit.className="btn secondary";
+      edit.textContent="Modifier";
+      edit.addEventListener("click",()=>editSheet(sheet.id));
+
+      const remove=document.createElement("button");
+      remove.type="button";
+      remove.className="btn secondary";
+      remove.textContent="Supprimer";
+      remove.addEventListener("click",()=>deleteSheet(sheet.id));
+
+      actions.append(edit,remove);
+      card.append(title,badge,content,actions);
+      sheetList.appendChild(card);
+    });
+  }
+
+  /* Quiz */
+  quizList.replaceChildren();
+
+  if(!data.quizzes.length){
+    const empty=document.createElement("div");
+    empty.className="empty";
+    empty.textContent="Aucun quiz pour le moment. Crée une question pour commencer à t'entraîner.";
+    quizList.appendChild(empty);
+  }else{
+    data.quizzes.forEach((quiz,index)=>{
+      const card=document.createElement("div");
+      card.className="study-quiz";
+
+      const heading=document.createElement("h4");
+      heading.textContent=(index+1)+". "+quiz.title;
+
+      const badge=document.createElement("span");
+      badge.className="study-badge";
+      badge.textContent=getSubjectName(quiz.subjectId);
+
+      card.append(heading,badge);
+
+      const options=Array.isArray(quiz.options) ? quiz.options : [];
+      options.forEach((option,optionIndex)=>{
+        const label=document.createElement("label");
+        label.className="study-quiz-option";
+
+        const radio=document.createElement("input");
+        radio.type="radio";
+        radio.name="quiz-"+quiz.id;
+        radio.value=String(optionIndex);
+
+        const text=document.createElement("span");
+        text.textContent=String.fromCharCode(65+optionIndex)+". "+option;
+
+        label.append(radio,text);
+        card.appendChild(label);
+      });
+
+      const actions=document.createElement("div");
+      actions.className="action-row";
+      actions.style.marginTop="10px";
+
+      const check=document.createElement("button");
+      check.type="button";
+      check.className="btn";
+      check.textContent="Vérifier";
+      check.addEventListener("click",()=>checkQuiz(quiz.id));
+
+      const remove=document.createElement("button");
+      remove.type="button";
+      remove.className="btn secondary";
+      remove.textContent="Supprimer le quiz";
+      remove.addEventListener("click",()=>deleteQuiz(quiz.id));
+
+      actions.append(check,remove);
+      card.appendChild(actions);
+
+      if(quizFeedback[quiz.id]){
+        const feedback=document.createElement("div");
+        feedback.className="quiz-feedback "+quizFeedback[quiz.id].type;
+        feedback.textContent=quizFeedback[quiz.id].message;
+        card.appendChild(feedback);
+      }
+
+      quizList.appendChild(card);
+    });
+  }
+}
+
 /* CALENDRIER */
 const calendarDateInput=document.getElementById("calendar-date");
 calendarDateInput.value=getLocalDate();
+
+document.getElementById("evaluation-date").value=getLocalDate();
 
 let displayedMonth=new Date();
 displayedMonth.setDate(1);
@@ -774,6 +1539,33 @@ function deleteEvent(id){
   saveData();
 }
 
+/* Fusion des événements manuels et des évaluations */
+function allCalendarItems(){
+  const regular=data.events.map(item=>({
+    ...item,
+    kind:"event"
+  }));
+
+  const evaluations=data.evaluations.map(item=>({
+    id:item.id,
+    title:item.title,
+    date:item.date,
+    category:"Études",
+    subjectId:item.subjectId,
+    kind:"evaluation"
+  }));
+
+  return [...regular,...evaluations];
+}
+
+function deleteCalendarItem(item){
+  if(item.kind==="evaluation"){
+    deleteEvaluation(item.id);
+  }else{
+    deleteEvent(item.id);
+  }
+}
+
 function categoryClass(category){
   const key=String(category || "Autre").toLowerCase();
   if(key==="études" || key==="etudes") return "etudes";
@@ -794,11 +1586,19 @@ function createCalendarEvent(item,showDate){
   title.textContent=item.title;
 
   const detail=document.createElement("small");
-  detail.textContent=showDate ? formatEventDate(item.date) : (item.category || "Autre");
+  if(item.kind==="evaluation"){
+    detail.textContent=showDate
+      ? formatEventDate(item.date)+" · "+getSubjectName(item.subjectId)
+      : getSubjectName(item.subjectId)+" · Évaluation";
+  }else{
+    detail.textContent=showDate ? formatEventDate(item.date) : (item.category || "Autre");
+  }
 
   const category=document.createElement("span");
   category.className="calendar-tag";
-  category.textContent=item.category || "Autre";
+  category.textContent=item.kind==="evaluation"
+    ? "Contrôle / évaluation"
+    : (item.category || "Autre");
 
   info.append(title,detail,category);
 
@@ -807,7 +1607,7 @@ function createCalendarEvent(item,showDate){
   remove.type="button";
   remove.textContent="×";
   remove.setAttribute("aria-label","Supprimer cet événement");
-  remove.addEventListener("click",()=>deleteEvent(item.id));
+  remove.addEventListener("click",()=>deleteCalendarItem(item));
 
   row.append(info,remove);
   return row;
@@ -836,6 +1636,7 @@ function renderMonth(){
   const daysInMonth=new Date(year,month+1,0).getDate();
   const cellCount=Math.ceil((mondayOffset+daysInMonth)/7)*7;
   const today=getLocalDate();
+  const calendarItems=allCalendarItems();
 
   for(let i=0;i<cellCount;i++){
     const date=new Date(year,month,1-mondayOffset+i);
@@ -845,7 +1646,7 @@ function renderMonth(){
       String(date.getDate()).padStart(2,"0")
     ].join("-");
 
-    const dayEvents=data.events.filter(item=>item.date===dateKey);
+    const dayEvents=calendarItems.filter(item=>item.date===dateKey);
     const cell=document.createElement("button");
     cell.type="button";
     cell.className="day-cell";
@@ -893,7 +1694,7 @@ function renderSelectedDay(){
     ? date.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})
     : "Événements du jour";
 
-  const events=data.events.filter(item=>item.date===selectedDate);
+  const events=allCalendarItems().filter(item=>item.date===selectedDate);
   total.textContent=events.length+" ÉVÉNEMENT"+(events.length>1 ? "S" : "");
   list.replaceChildren();
 
@@ -910,7 +1711,7 @@ function renderSelectedDay(){
 
 function renderAllEvents(){
   const list=document.getElementById("calendar-list");
-  const sorted=[...data.events].sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+  const sorted=allCalendarItems().sort((a,b)=>String(a.date).localeCompare(String(b.date)));
 
   document.getElementById("event-total").textContent=
     sorted.length+" ÉVÉNEMENT"+(sorted.length>1 ? "S" : "");
@@ -931,10 +1732,10 @@ function renderAllEvents(){
 function renderHomeEvents(){
   const list=document.getElementById("home-events");
   const today=getLocalDate();
-  const upcoming=[...data.events]
+  const upcoming=allCalendarItems()
     .filter(item=>item.date>=today)
     .sort((a,b)=>String(a.date).localeCompare(String(b.date)))
-    .slice(0,3);
+    .slice(0,4);
 
   list.replaceChildren();
 
@@ -972,7 +1773,7 @@ document.getElementById("go-today").addEventListener("click",()=>{
   renderCalendar();
 });
 
-/* SUPPRESSION DES ÉLÉMENTS */
+/* SUPPRESSION DES ANCIENS ÉLÉMENTS */
 function removeItem(type,id){
   if(!["studies","sports"].includes(type)) return;
   data[type]=data[type].filter(item=>item.id!==id);
@@ -1176,8 +1977,11 @@ function render(){
   const percent=total ? Math.round(done/total*100) : 0;
 
   document.getElementById("todo-count").textContent=pending;
-  document.getElementById("study-count").textContent=data.studies.length;
+  document.getElementById("study-count").textContent=
+    data.subjects.length+data.chapters.length+data.studies.length;
   document.getElementById("sport-count").textContent=data.sports.length;
+  document.getElementById("evaluation-count").textContent=
+    data.evaluations.filter(item=>item.date>=getLocalDate()).length;
   document.getElementById("progress-label").textContent=percent+"%";
   document.getElementById("progress-bar").style.width=percent+"%";
   document.getElementById("task-total").textContent=total+" TÂCHE"+(total>1 ? "S" : "");
@@ -1200,6 +2004,7 @@ function render(){
     data.tasks.filter(task=>!task.done).slice(0,5).map(taskHTML).join("") ||
     '<div class="empty">Tout est à jour. Tu peux profiter de ton temps !</div>';
 
+  /* Anciennes notes de cours */
   document.getElementById("study-list").innerHTML=
     data.studies.map(item=>`
       <div class="item">
@@ -1207,7 +2012,7 @@ function render(){
         <button class="delete" onclick="removeItem('studies','${safeText(item.id)}')">×</button>
       </div>
     `).join("") ||
-    '<div class="empty">Ajoute ta première matière ou ton premier chapitre.</div>';
+    '<div class="empty">Aucune ancienne note enregistrée.</div>';
 
   document.getElementById("sport-list").innerHTML=
     data.sports.map(item=>`
@@ -1220,6 +2025,7 @@ function render(){
 
   renderGoals();
   renderHabits();
+  renderStudy();
   renderCalendar();
 }
 
@@ -1255,23 +2061,8 @@ document.getElementById("import-file").addEventListener("change",async event=>{
 
     if(!confirm("Importer cette sauvegarde et remplacer les données actuelles ?")) return;
 
-    data={
-      tasks:normalizeItems(imported.tasks),
-      studies:normalizeItems(imported.studies),
-      sports:normalizeItems(imported.sports),
-      events:normalizeItems(imported.events),
-      goals:normalizeItems(imported.goals).map(goal=>({
-        ...goal,
-        target:validNumber(goal.target,10),
-        current:validNumber(goal.current,0)
-      })),
-      habits:normalizeItems(imported.habits).map(habit=>({
-        ...habit,
-        completedDates:Array.isArray(habit.completedDates)
-          ? habit.completedDates.filter(date=>typeof date==="string")
-          : []
-      }))
-    };
+    data=normalizeData(imported);
+    quizFeedback={};
 
     saveData();
     alert("Sauvegarde importée !");
@@ -1291,4 +2082,4 @@ loadData();
 render();
 </script>
 </body>
-</html>
+  </html>
