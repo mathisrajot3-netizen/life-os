@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101116">
 <title>LIFE OS — Personal Dashboard</title>
+
 <style>
 :root {
   --bg:#101116;
@@ -31,7 +32,7 @@ button{cursor:pointer}
 .sidebar{
   width:245px;padding:28px 18px;border-right:1px solid var(--border);
   display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;
-  background:#121319;z-index:5;
+  background:#121319;z-index:5;overflow-y:auto;
 }
 .logo{display:flex;align-items:center;gap:12px;padding:0 10px 35px}
 .logo-mark{
@@ -111,16 +112,47 @@ h1{font-size:29px;letter-spacing:-1px;margin:8px 0}
 .delete{border:0;background:transparent;color:#9b8292;font-size:17px}
 .action-row{display:flex;gap:9px;flex-wrap:wrap}
 .mobile-nav{display:none}
+
+/* Calendrier */
+.calendar-event{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:12px;padding:14px 0;border-bottom:1px solid var(--border);
+}
+.calendar-event:last-child{border-bottom:0}
+.calendar-event strong{font-size:13px}
+.calendar-event small{
+  display:block;color:var(--muted);font-size:11px;margin-top:5px;
+}
+.calendar-date{
+  min-width:48px;text-align:center;background:var(--panel2);
+  border:1px solid var(--border);border-radius:10px;padding:8px 5px;
+}
+.calendar-date strong{font-size:17px;display:block}
+.calendar-date small{font-size:9px;text-transform:uppercase;margin-top:2px}
+.calendar-info{flex:1;min-width:0}
+.calendar-tag{
+  display:inline-block;margin-top:7px;padding:4px 7px;
+  background:#a78bfa18;color:#c5b3ff;border-radius:6px;font-size:10px;
+}
+.calendar-delete{
+  border:0;background:transparent;color:#9b8292;font-size:19px;padding:8px;
+}
+.calendar-section-label{
+  color:var(--muted);font-size:10px;letter-spacing:1px;
+  text-transform:uppercase;margin:18px 0 5px;
+}
 .footer-note{font-size:10px;color:#666979;text-align:center;margin-top:35px}
+
 @media(max-width:850px){
- .sidebar{width:205px}.main{margin-left:205px;width:calc(100% - 205px);padding:30px 4%}
+ .sidebar{width:205px}
+ .main{margin-left:205px;width:calc(100% - 205px);padding:30px 4%}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .content-grid{grid-template-columns:1fr}
 }
 @media(max-width:600px){
  .sidebar{display:none}
- .main{margin:0;width:100%;padding:25px 17px 100px}
- .topbar{align-items:flex-start}
+ .main{margin:0;width:100%;padding:25px 17px 110px}
+ .topbar{align-items:flex-start;gap:10px}
  h1{font-size:25px}
  .date{font-size:10px;padding:9px}
  .hero{padding:22px}
@@ -131,10 +163,14 @@ h1{font-size:29px;letter-spacing:-1px;margin:8px 0}
  .mobile-nav{
    display:flex;position:fixed;bottom:0;left:0;right:0;z-index:10;
    background:#171820f5;backdrop-filter:blur(15px);
-   border-top:1px solid var(--border);justify-content:space-around;
-   padding:10px 3px calc(10px + env(safe-area-inset-bottom));
+   border-top:1px solid var(--border);justify-content:flex-start;
+   overflow-x:auto;padding:10px 3px calc(10px + env(safe-area-inset-bottom));
  }
- .mobile-nav button{background:transparent;border:0;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px}
+ .mobile-nav button{
+   background:transparent;border:0;color:var(--muted);
+   font-size:9px;display:flex;flex:1 0 58px;
+   flex-direction:column;align-items:center;gap:5px;
+ }
  .mobile-nav button.active{color:var(--accent)}
  .mobile-nav span{font-size:18px}
  .form-row{flex-wrap:wrap}
@@ -142,119 +178,226 @@ h1{font-size:29px;letter-spacing:-1px;margin:8px 0}
 }
 </style>
 </head>
+
 <body>
 <div class="app">
+
 <aside class="sidebar">
-  <div class="logo"><div class="logo-mark">L</div><div><strong>LIFE OS</strong><small>PERSONAL SPACE</small></div></div>
+  <div class="logo">
+    <div class="logo-mark">L</div>
+    <div><strong>LIFE OS</strong><small>PERSONAL SPACE</small></div>
+  </div>
+
   <div class="nav-label">ESPACE PRINCIPAL</div>
   <nav class="nav">
     <button class="active" data-page="home"><span class="nav-icon">⌂</span>Vue d'ensemble</button>
     <button data-page="tasks"><span class="nav-icon">✓</span>Mes tâches</button>
+    <button data-page="calendar"><span class="nav-icon">▦</span>Calendrier</button>
     <button data-page="study"><span class="nav-icon">▤</span>Études</button>
     <button data-page="sport"><span class="nav-icon">◈</span>Sport</button>
     <button data-page="projects"><span class="nav-icon">◇</span>Projets partagés</button>
   </nav>
+
   <div class="sidebar-bottom">
     <div class="nav-label">ESPACE PERSONNEL</div>
-    <div class="profile"><div class="avatar">L</div><div><strong>Mon espace</strong><small>Version personnelle</small></div></div>
+    <div class="profile">
+      <div class="avatar">L</div>
+      <div><strong>Mon espace</strong><small>Version personnelle</small></div>
+    </div>
   </div>
 </aside>
 
 <main class="main">
-  <header class="topbar">
-    <div><div class="eyebrow">PERSONAL OPERATING SYSTEM</div><h1 id="page-title">Vue d'ensemble</h1><div class="subtitle" id="page-subtitle">Tout ce qui compte, au même endroit.</div></div>
-    <div class="date" id="today"></div>
-  </header>
 
-  <section class="page active" id="home">
-    <div class="hero">
-      <div class="eyebrow">TON ESPACE · TON RYTHME</div>
-      <h2>Bienvenue sur LIFE OS.</h2>
-      <p>Organise tes journées, avance sur tes objectifs et garde l'essentiel en vue.</p>
-      <span class="hero-tag">✦ Une journée à la fois.</span>
-    </div>
-    <div class="grid">
-      <div class="card"><div class="card-head"><span class="card-title">Tâches à faire</span><span class="card-icon">✓</span></div><div class="metric" id="todo-count">0</div><div class="metric-label">Tâches en attente</div></div>
-      <div class="card"><div class="card-head"><span class="card-title">Cours enregistrés</span><span class="card-icon">▤</span></div><div class="metric" id="study-count">0</div><div class="metric-label">Matières ou chapitres</div></div>
-      <div class="card"><div class="card-head"><span class="card-title">Séances sport</span><span class="card-icon">◈</span></div><div class="metric" id="sport-count">0</div><div class="metric-label">Séances enregistrées</div></div>
-    </div>
-    <div class="content-grid">
-      <div class="panel"><div class="panel-heading"><h3 class="section-title">Mes prochaines tâches</h3><button class="btn secondary" onclick="showPage('tasks')">Tout voir →</button></div><div id="home-tasks"></div></div>
-      <div class="panel"><div class="panel-heading"><h3 class="section-title">Progression du jour</h3></div><div class="metric" id="progress-label">0%</div><div class="metric-label">Tâches terminées</div><div class="progress"><span id="progress-bar" style="width:0%"></span></div><p class="subtitle" style="margin-top:17px">Chaque petite avancée compte.</p></div>
-    </div>
-  </section>
+<header class="topbar">
+  <div>
+    <div class="eyebrow">PERSONAL OPERATING SYSTEM</div>
+    <h1 id="page-title">Vue d'ensemble</h1>
+    <div class="subtitle" id="page-subtitle">Tout ce qui compte, au même endroit.</div>
+  </div>
+  <div class="date" id="today"></div>
+</header>
 
-  <section class="page" id="tasks">
-    <div class="panel">
-      <div class="panel-heading"><h3 class="section-title">Ajouter une tâche</h3></div>
-      <form id="task-form">
-        <div class="form-row">
-          <input class="input" id="task-input" placeholder="Ex. Réviser mon chapitre de maths..." required>
-          <select class="input" id="task-category" style="max-width:150px"><option>Personnel</option><option>Études</option><option>Sport</option><option>Projet</option></select>
-          <button class="btn">Ajouter +</button>
-        </div>
-      </form>
-    </div>
-    <div class="panel"><div class="panel-heading"><h3 class="section-title">Ma liste de tâches</h3><span class="eyebrow" id="task-total">0 TÂCHE</span></div><div id="task-list"></div></div>
-  </section>
+<!-- ACCUEIL -->
+<section class="page active" id="home">
+  <div class="hero">
+    <div class="eyebrow">TON ESPACE · TON RYTHME</div>
+    <h2>Bienvenue sur LIFE OS.</h2>
+    <p>Organise tes journées, avance sur tes objectifs et garde l'essentiel en vue.</p>
+    <span class="hero-tag">✦ Une journée à la fois.</span>
+  </div>
 
-  <section class="page" id="study">
-    <div class="panel">
-      <div class="panel-heading"><h3 class="section-title">Mon espace études</h3></div>
-      <form id="study-form">
-        <div class="form-row">
-          <input class="input" id="study-input" placeholder="Ex. Mathématiques — Chapitre 2" required>
-          <button class="btn">Ajouter un cours +</button>
-        </div>
-      </form>
-      <div id="study-list"></div>
+  <div class="grid">
+    <div class="card">
+      <div class="card-head"><span class="card-title">Tâches à faire</span><span class="card-icon">✓</span></div>
+      <div class="metric" id="todo-count">0</div>
+      <div class="metric-label">Tâches en attente</div>
     </div>
-    <p class="subtitle">Cette première version te permet de noter les matières et chapitres à travailler. Les fiches et quiz viendront ensuite.</p>
-  </section>
-
-  <section class="page" id="sport">
-    <div class="panel">
-      <div class="panel-heading"><h3 class="section-title">Mon espace sport</h3></div>
-      <form id="sport-form">
-        <div class="form-row">
-          <input class="input" id="sport-input" placeholder="Ex. Course à pied, natation..." required>
-          <button class="btn">Enregistrer +</button>
-        </div>
-      </form>
-      <div id="sport-list"></div>
+    <div class="card">
+      <div class="card-head"><span class="card-title">Cours enregistrés</span><span class="card-icon">▤</span></div>
+      <div class="metric" id="study-count">0</div>
+      <div class="metric-label">Matières ou chapitres</div>
     </div>
-    <p class="subtitle">Enregistre tes séances et garde une trace de tes activités.</p>
-  </section>
-
-  <section class="page" id="projects">
-    <div class="hero">
-      <div class="eyebrow">ESPACE COLLABORATIF</div>
-      <h2>Construisons ensemble.</h2>
-      <p>Un espace pour retrouver les projets et les tâches que tu souhaites partager avec ton ami.</p>
-    </div>
-    <div class="panel">
-      <h3 class="section-title">Projets partagés</h3>
-      <p class="subtitle">La synchronisation entre plusieurs personnes sera ajoutée dans une prochaine version.</p>
-      <div class="empty">Aucun projet partagé pour le moment.</div>
-    </div>
-  </section>
-
-  <div class="panel" style="margin-top:20px">
-    <div class="panel-heading"><h3 class="section-title">Mes données</h3></div>
-    <p class="subtitle">Sauvegarde tes informations dans un fichier pour les transférer vers un autre appareil.</p>
-    <div class="action-row">
-      <button class="btn secondary" id="export-btn">↓ Exporter mes données</button>
-      <button class="btn secondary" id="import-btn">↑ Importer des données</button>
-      <input type="file" id="import-file" accept=".json,application/json" hidden>
+    <div class="card">
+      <div class="card-head"><span class="card-title">Séances sport</span><span class="card-icon">◈</span></div>
+      <div class="metric" id="sport-count">0</div>
+      <div class="metric-label">Séances enregistrées</div>
     </div>
   </div>
-  <div class="footer-note">LIFE OS · VERSION 0.1 · TES DONNÉES RESTENT SUR CET APPAREIL</div>
+
+  <div class="content-grid">
+    <div class="panel">
+      <div class="panel-heading">
+        <h3 class="section-title">Mes prochaines tâches</h3>
+        <button class="btn secondary" onclick="showPage('tasks')">Tout voir →</button>
+      </div>
+      <div id="home-tasks"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-heading"><h3 class="section-title">Progression du jour</h3></div>
+      <div class="metric" id="progress-label">0%</div>
+      <div class="metric-label">Tâches terminées</div>
+      <div class="progress"><span id="progress-bar" style="width:0%"></span></div>
+      <p class="subtitle" style="margin-top:17px">Chaque petite avancée compte.</p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-heading">
+      <h3 class="section-title">Mes prochains événements</h3>
+      <button class="btn secondary" onclick="showPage('calendar')">Calendrier →</button>
+    </div>
+    <div id="home-events"></div>
+  </div>
+</section>
+
+<!-- TÂCHES -->
+<section class="page" id="tasks">
+  <div class="panel">
+    <div class="panel-heading"><h3 class="section-title">Ajouter une tâche</h3></div>
+    <form id="task-form">
+      <div class="form-row">
+        <input class="input" id="task-input" placeholder="Ex. Réviser mon chapitre de maths..." required>
+        <select class="input" id="task-category" style="max-width:150px">
+          <option>Personnel</option>
+          <option>Études</option>
+          <option>Sport</option>
+          <option>Projet</option>
+        </select>
+        <button class="btn">Ajouter +</button>
+      </div>
+    </form>
+  </div>
+  <div class="panel">
+    <div class="panel-heading">
+      <h3 class="section-title">Ma liste de tâches</h3>
+      <span class="eyebrow" id="task-total">0 TÂCHE</span>
+    </div>
+    <div id="task-list"></div>
+  </div>
+</section>
+
+<!-- CALENDRIER -->
+<section class="page" id="calendar">
+  <div class="hero">
+    <div class="eyebrow">TON PLANNING</div>
+    <h2>Ton calendrier.</h2>
+    <p>Note tes contrôles, devoirs, entraînements et rendez-vous importants.</p>
+  </div>
+
+  <div class="panel">
+    <div class="panel-heading"><h3 class="section-title">Ajouter un événement</h3></div>
+    <form id="calendar-form">
+      <div style="display:grid;gap:11px">
+        <input class="input" id="calendar-title" placeholder="Ex. Contrôle de mathématiques" required>
+        <input class="input" id="calendar-date" type="date" required>
+        <select class="input" id="calendar-category">
+          <option>Études</option>
+          <option>Sport</option>
+          <option>Personnel</option>
+          <option>Projet</option>
+          <option>Autre</option>
+        </select>
+        <button class="btn">Ajouter au calendrier +</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="panel">
+    <div class="panel-heading">
+      <h3 class="section-title">Mes événements</h3>
+      <span class="eyebrow" id="event-total">0 ÉVÉNEMENT</span>
+    </div>
+    <div id="calendar-list"></div>
+  </div>
+</section>
+
+<!-- ÉTUDES -->
+<section class="page" id="study">
+  <div class="panel">
+    <div class="panel-heading"><h3 class="section-title">Mon espace études</h3></div>
+    <form id="study-form">
+      <div class="form-row">
+        <input class="input" id="study-input" placeholder="Ex. Mathématiques — Chapitre 2" required>
+        <button class="btn">Ajouter un cours +</button>
+      </div>
+    </form>
+    <div id="study-list"></div>
+  </div>
+  <p class="subtitle">Cette première version te permet de noter les matières et chapitres à travailler. Les fiches et quiz viendront ensuite.</p>
+</section>
+
+<!-- SPORT -->
+<section class="page" id="sport">
+  <div class="panel">
+    <div class="panel-heading"><h3 class="section-title">Mon espace sport</h3></div>
+    <form id="sport-form">
+      <div class="form-row">
+        <input class="input" id="sport-input" placeholder="Ex. Course à pied, natation..." required>
+        <button class="btn">Enregistrer +</button>
+      </div>
+    </form>
+    <div id="sport-list"></div>
+  </div>
+  <p class="subtitle">Enregistre tes séances et garde une trace de tes activités.</p>
+</section>
+
+<!-- PROJETS -->
+<section class="page" id="projects">
+  <div class="hero">
+    <div class="eyebrow">ESPACE COLLABORATIF</div>
+    <h2>Construisons ensemble.</h2>
+    <p>Un espace pour retrouver les projets et les tâches que tu souhaites partager avec ton ami.</p>
+  </div>
+  <div class="panel">
+    <h3 class="section-title">Projets partagés</h3>
+    <p class="subtitle">La synchronisation entre plusieurs personnes sera ajoutée dans une prochaine version.</p>
+    <div class="empty">Aucun projet partagé pour le moment.</div>
+  </div>
+</section>
+
+<!-- SAUVEGARDE -->
+<div class="panel" style="margin-top:20px">
+  <div class="panel-heading"><h3 class="section-title">Mes données</h3></div>
+  <p class="subtitle">Sauvegarde tes informations dans un fichier pour les transférer vers un autre appareil.</p>
+  <div class="action-row">
+    <button class="btn secondary" id="export-btn">↓ Exporter mes données</button>
+    <button class="btn secondary" id="import-btn">↑ Importer des données</button>
+    <input type="file" id="import-file" accept=".json,application/json" hidden>
+  </div>
+</div>
+
+<div class="footer-note">LIFE OS · VERSION 0.2 · TES DONNÉES RESTENT SUR CET APPAREIL</div>
+
 </main>
 </div>
 
+<!-- NAVIGATION MOBILE -->
 <nav class="mobile-nav">
   <button class="active" data-page="home"><span>⌂</span>Accueil</button>
   <button data-page="tasks"><span>✓</span>Tâches</button>
+  <button data-page="calendar"><span>▦</span>Calendrier</button>
   <button data-page="study"><span>▤</span>Études</button>
   <button data-page="sport"><span>◈</span>Sport</button>
   <button data-page="projects"><span>◇</span>Projets</button>
@@ -262,131 +405,463 @@ h1{font-size:29px;letter-spacing:-1px;margin:8px 0}
 
 <script>
 const KEY = "life-os-v01";
-let data = {tasks:[], studies:[], sports:[]};
+
+let data = {
+  tasks: [],
+  studies: [],
+  sports: [],
+  events: []
+};
+
+function makeId(){
+  if(window.crypto && crypto.randomUUID){
+    return crypto.randomUUID();
+  }
+  return "id-" + Date.now() + "-" + Math.random().toString(16).slice(2);
+}
+
+function normalizeItems(items){
+  if(!Array.isArray(items)) return [];
+
+  return items.map(item => ({
+    id: String(item.id || makeId()).replace(/[^a-zA-Z0-9_-]/g,""),
+    title: String(item.title || ""),
+    ...item
+  })).filter(item => item.title);
+}
 
 function loadData(){
   try{
-    const saved=localStorage.getItem(KEY);
+    const saved = localStorage.getItem(KEY);
+
     if(saved){
-      const parsed=JSON.parse(saved);
-      data={
-        tasks:Array.isArray(parsed.tasks)?parsed.tasks:[],
-        studies:Array.isArray(parsed.studies)?parsed.studies:[],
-        sports:Array.isArray(parsed.sports)?parsed.sports:[]
+      const parsed = JSON.parse(saved);
+
+      data = {
+        tasks: normalizeItems(parsed.tasks),
+        studies: normalizeItems(parsed.studies),
+        sports: normalizeItems(parsed.sports),
+        events: normalizeItems(parsed.events)
       };
     }
-  }catch(error){console.warn("Sauvegarde locale illisible.");}
+  }catch(error){
+    console.warn("Sauvegarde locale illisible.");
+  }
 }
+
 function saveData(){
   try{
     localStorage.setItem(KEY,JSON.stringify(data));
     render();
-  }catch(error){alert("Impossible de sauvegarder. Vérifie l'espace disponible sur ton appareil.");}
+  }catch(error){
+    alert("Impossible de sauvegarder. Vérifie l'espace disponible sur ton appareil.");
+  }
 }
+
 function safeText(value){
-  return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  return String(value).replace(/[&<>"']/g,c=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
 }
-const pages={
- home:["Vue d'ensemble","Tout ce qui compte, au même endroit."],
- tasks:["Mes tâches","Organise tes priorités."],
- study:["Études","Tes matières et tes révisions."],
- sport:["Sport","Garde une trace de tes activités."],
- projects:["Projets partagés","Travaille avec ton ami."]
+
+const pages = {
+  home:["Vue d'ensemble","Tout ce qui compte, au même endroit."],
+  tasks:["Mes tâches","Organise tes priorités."],
+  calendar:["Calendrier","Toutes tes dates importantes au même endroit."],
+  study:["Études","Tes matières et tes révisions."],
+  sport:["Sport","Garde une trace de tes activités."],
+  projects:["Projets partagés","Travaille avec ton ami."]
 };
+
 function showPage(id){
-  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
-  document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
-  document.getElementById("page-title").textContent=pages[id][0];
-  document.getElementById("page-subtitle").textContent=pages[id][1];
+  if(!pages[id]) return;
+
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.toggle("active",page.id===id);
+  });
+
+  document.querySelectorAll("[data-page]").forEach(button => {
+    button.classList.toggle("active",button.dataset.page===id);
+  });
+
+  document.getElementById("page-title").textContent = pages[id][0];
+  document.getElementById("page-subtitle").textContent = pages[id][1];
+
   window.scrollTo({top:0,behavior:"smooth"});
 }
-document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 
-document.getElementById("task-form").addEventListener("submit",e=>{
-  e.preventDefault();
-  const input=document.getElementById("task-input");
-  const title=input.value.trim();
-  if(!title)return;
-  data.tasks.unshift({id:crypto.randomUUID(),title,category:document.getElementById("task-category").value,done:false});
-  input.value="";
+document.querySelectorAll("[data-page]").forEach(button => {
+  button.addEventListener("click",() => showPage(button.dataset.page));
+});
+
+/* TÂCHES */
+document.getElementById("task-form").addEventListener("submit",event => {
+  event.preventDefault();
+
+  const input = document.getElementById("task-input");
+  const title = input.value.trim();
+
+  if(!title) return;
+
+  data.tasks.unshift({
+    id:makeId(),
+    title,
+    category:document.getElementById("task-category").value,
+    done:false
+  });
+
+  input.value = "";
   saveData();
 });
+
 function toggleTask(id){
-  const task=data.tasks.find(t=>t.id===id);
-  if(task){task.done=!task.done;saveData();}
+  const task = data.tasks.find(item => item.id===id);
+
+  if(task){
+    task.done = !task.done;
+    saveData();
+  }
 }
+
 function deleteTask(id){
-  data.tasks=data.tasks.filter(t=>t.id!==id);
+  data.tasks = data.tasks.filter(item => item.id!==id);
   saveData();
 }
-document.getElementById("study-form").addEventListener("submit",e=>{
-  e.preventDefault();
-  const input=document.getElementById("study-input");
-  const title=input.value.trim();
-  if(!title)return;
-  data.studies.unshift({id:crypto.randomUUID(),title});
-  input.value="";
+
+/* ÉTUDES */
+document.getElementById("study-form").addEventListener("submit",event => {
+  event.preventDefault();
+
+  const input = document.getElementById("study-input");
+  const title = input.value.trim();
+
+  if(!title) return;
+
+  data.studies.unshift({
+    id:makeId(),
+    title
+  });
+
+  input.value = "";
   saveData();
 });
-document.getElementById("sport-form").addEventListener("submit",e=>{
-  e.preventDefault();
-  const input=document.getElementById("sport-input");
-  const title=input.value.trim();
-  if(!title)return;
-  data.sports.unshift({id:crypto.randomUUID(),title,date:new Date().toLocaleDateString("fr-FR")});
-  input.value="";
+
+/* SPORT */
+document.getElementById("sport-form").addEventListener("submit",event => {
+  event.preventDefault();
+
+  const input = document.getElementById("sport-input");
+  const title = input.value.trim();
+
+  if(!title) return;
+
+  data.sports.unshift({
+    id:makeId(),
+    title,
+    date:new Date().toLocaleDateString("fr-FR")
+  });
+
+  input.value = "";
   saveData();
 });
+
+/* CALENDRIER */
+const calendarDateInput = document.getElementById("calendar-date");
+
+function getLocalDate(){
+  const now = new Date();
+  const local = new Date(now.getTime() - now.getTimezoneOffset()*60000);
+  return local.toISOString().slice(0,10);
+}
+
+calendarDateInput.value = getLocalDate();
+
+document.getElementById("calendar-form").addEventListener("submit",event => {
+  event.preventDefault();
+
+  const title = document.getElementById("calendar-title").value.trim();
+  const date = calendarDateInput.value;
+  const category = document.getElementById("calendar-category").value;
+
+  if(!title || !date) return;
+
+  data.events.push({
+    id:makeId(),
+    title,
+    date,
+    category
+  });
+
+  document.getElementById("calendar-form").reset();
+  calendarDateInput.value = getLocalDate();
+
+  saveData();
+});
+
+function deleteEvent(id){
+  data.events = data.events.filter(item => item.id!==id);
+  saveData();
+}
+
+function formatEventDate(dateString){
+  const date = new Date(dateString + "T12:00:00");
+
+  if(Number.isNaN(date.getTime())) return dateString;
+
+  return date.toLocaleDateString("fr-FR",{
+    weekday:"long",
+    day:"numeric",
+    month:"long",
+    year:"numeric"
+  });
+}
+
+function createCalendarEvent(eventItem){
+  const row = document.createElement("div");
+  row.className = "calendar-event";
+
+  const dateBox = document.createElement("div");
+  dateBox.className = "calendar-date";
+
+  const date = new Date(eventItem.date + "T12:00:00");
+
+  const day = document.createElement("strong");
+  day.textContent = Number.isNaN(date.getTime()) ? "—" : date.getDate();
+
+  const month = document.createElement("small");
+  month.textContent = Number.isNaN(date.getTime())
+    ? ""
+    : date.toLocaleDateString("fr-FR",{month:"short"});
+
+  dateBox.append(day,month);
+
+  const info = document.createElement("div");
+  info.className = "calendar-info";
+
+  const title = document.createElement("strong");
+  title.textContent = eventItem.title;
+
+  const detail = document.createElement("small");
+  detail.textContent = formatEventDate(eventItem.date);
+
+  const category = document.createElement("span");
+  category.className = "calendar-tag";
+  category.textContent = eventItem.category || "Autre";
+
+  info.append(title,detail,category);
+
+  const remove = document.createElement("button");
+  remove.className = "calendar-delete";
+  remove.type = "button";
+  remove.textContent = "×";
+  remove.setAttribute("aria-label","Supprimer cet événement");
+  remove.addEventListener("click",() => deleteEvent(eventItem.id));
+
+  row.append(dateBox,info,remove);
+
+  return row;
+}
+
+function renderCalendar(){
+  const list = document.getElementById("calendar-list");
+  const homeList = document.getElementById("home-events");
+
+  const sorted = [...data.events].sort((a,b) => {
+    return String(a.date).localeCompare(String(b.date));
+  });
+
+  document.getElementById("event-total").textContent =
+    sorted.length + " ÉVÉNEMENT" + (sorted.length>1 ? "S" : "");
+
+  list.replaceChildren();
+
+  if(!sorted.length){
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "Aucun événement pour le moment. Ajoute ta première date !";
+    list.appendChild(empty);
+  }else{
+    const today = getLocalDate();
+
+    const upcoming = sorted.filter(item => item.date>=today);
+    const past = sorted.filter(item => item.date<today);
+
+    if(upcoming.length){
+      const label = document.createElement("div");
+      label.className = "calendar-section-label";
+      label.textContent = "À venir";
+      list.appendChild(label);
+
+      upcoming.forEach(item => list.appendChild(createCalendarEvent(item)));
+    }
+
+    if(past.length){
+      const label = document.createElement("div");
+      label.className = "calendar-section-label";
+      label.textContent = "Dates passées";
+      list.appendChild(label);
+
+      past.slice().reverse().forEach(item => {
+        list.appendChild(createCalendarEvent(item));
+      });
+    }
+  }
+
+  homeList.replaceChildren();
+
+  const today = getLocalDate();
+  const nextEvents = sorted.filter(item => item.date>=today).slice(0,3);
+
+  if(!nextEvents.length){
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "Aucun événement à venir pour le moment.";
+    homeList.appendChild(empty);
+  }else{
+    nextEvents.forEach(item => {
+      homeList.appendChild(createCalendarEvent(item));
+    });
+  }
+}
+
+/* SUPPRESSION DES ÉLÉMENTS */
 function removeItem(type,id){
-  data[type]=data[type].filter(x=>x.id!==id);
+  if(!["studies","sports"].includes(type)) return;
+
+  data[type] = data[type].filter(item => item.id!==id);
   saveData();
 }
+
+/* AFFICHAGE */
 function render(){
-  const pending=data.tasks.filter(t=>!t.done).length;
-  const done=data.tasks.filter(t=>t.done).length;
-  const total=data.tasks.length;
-  const percent=total?Math.round(done/total*100):0;
-  document.getElementById("todo-count").textContent=pending;
-  document.getElementById("study-count").textContent=data.studies.length;
-  document.getElementById("sport-count").textContent=data.sports.length;
-  document.getElementById("progress-label").textContent=percent+"%";
-  document.getElementById("progress-bar").style.width=percent+"%";
-  document.getElementById("task-total").textContent=total+" TÂCHE"+(total>1?"S":"");
-  const taskHTML=t=>{
-    const id=safeText(t.id);
+  const pending = data.tasks.filter(task => !task.done).length;
+  const done = data.tasks.filter(task => task.done).length;
+  const total = data.tasks.length;
+  const percent = total ? Math.round(done/total*100) : 0;
+
+  document.getElementById("todo-count").textContent = pending;
+  document.getElementById("study-count").textContent = data.studies.length;
+  document.getElementById("sport-count").textContent = data.sports.length;
+
+  document.getElementById("progress-label").textContent = percent+"%";
+  document.getElementById("progress-bar").style.width = percent+"%";
+
+  document.getElementById("task-total").textContent =
+    total+" TÂCHE"+(total>1 ? "S" : "");
+
+  const taskHTML = task => {
+    const id = safeText(task.id);
+
     return `<div class="task-row">
-      <input type="checkbox" ${t.done?"checked":""} onchange="toggleTask('${id}')">
-      <span class="task-name ${t.done?"done":""}">${safeText(t.title)}</span>
-      <span class="task-category">${safeText(t.category)}</span>
+      <input type="checkbox" ${task.done ? "checked" : ""}
+        onchange="toggleTask('${id}')">
+      <span class="task-name ${task.done ? "done" : ""}">${safeText(task.title)}</span>
+      <span class="task-category">${safeText(task.category || "Personnel")}</span>
       <button class="delete" onclick="deleteTask('${id}')" aria-label="Supprimer">×</button>
     </div>`;
   };
-  document.getElementById("task-list").innerHTML=data.tasks.length?data.tasks.map(taskHTML).join(""):'<div class="empty">Aucune tâche. Ajoute ta première mission !</div>';
-  document.getElementById("home-tasks").innerHTML=data.tasks.filter(t=>!t.done).slice(0,5).map(taskHTML).join("")||'<div class="empty">Tout est à jour. Tu peux profiter de ton temps !</div>';
-  document.getElementById("study-list").innerHTML=data.studies.map(x=>`<div class="item"><div><strong>${safeText(x.title)}</strong><small>À réviser</small></div><button class="delete" onclick="removeItem('studies','${safeText(x.id)}')">×</button></div>`).join("")||'<div class="empty">Ajoute ta première matière ou ton premier chapitre.</div>';
-  document.getElementById("sport-list").innerHTML=data.sports.map(x=>`<div class="item"><div><strong>${safeText(x.title)}</strong><small>Séance du ${safeText(x.date)}</small></div><button class="delete" onclick="removeItem('sports','${safeText(x.id)}')">×</button></div>`).join("")||'<div class="empty">Tes séances enregistrées apparaîtront ici.</div>';
+
+  document.getElementById("task-list").innerHTML =
+    data.tasks.length
+      ? data.tasks.map(taskHTML).join("")
+      : '<div class="empty">Aucune tâche. Ajoute ta première mission !</div>';
+
+  document.getElementById("home-tasks").innerHTML =
+    data.tasks.filter(task => !task.done).slice(0,5).map(taskHTML).join("")
+    || '<div class="empty">Tout est à jour. Tu peux profiter de ton temps !</div>';
+
+  document.getElementById("study-list").innerHTML =
+    data.studies.map(item => `
+      <div class="item">
+        <div><strong>${safeText(item.title)}</strong><small>À réviser</small></div>
+        <button class="delete" onclick="removeItem('studies','${safeText(item.id)}')">×</button>
+      </div>
+    `).join("")
+    || '<div class="empty">Ajoute ta première matière ou ton premier chapitre.</div>';
+
+  document.getElementById("sport-list").innerHTML =
+    data.sports.map(item => `
+      <div class="item">
+        <div><strong>${safeText(item.title)}</strong><small>Séance du ${safeText(item.date || "")}</small></div>
+        <button class="delete" onclick="removeItem('sports','${safeText(item.id)}')">×</button>
+      </div>
+    `).join("")
+    || '<div class="empty">Tes séances enregistrées apparaîtront ici.</div>';
+
+  renderCalendar();
 }
-document.getElementById("export-btn").addEventListener("click",()=>{
-  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-  a.href=url;a.download="life-os-backup.json";a.click();
-  URL.revokeObjectURL(url);
+
+/* EXPORT DES DONNÉES */
+document.getElementById("export-btn").addEventListener("click",() => {
+  const blob = new Blob([JSON.stringify(data,null,2)],{
+    type:"application/json"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "life-os-backup.json";
+  link.click();
+
+  setTimeout(() => URL.revokeObjectURL(url),1000);
 });
-document.getElementById("import-btn").addEventListener("click",()=>document.getElementById("import-file").click());
-document.getElementById("import-file").addEventListener("change",async e=>{
-  const file=e.target.files[0];if(!file)return;
+
+/* IMPORT DES DONNÉES */
+document.getElementById("import-btn").addEventListener("click",() => {
+  document.getElementById("import-file").click();
+});
+
+document.getElementById("import-file").addEventListener("change",async event => {
+  const file = event.target.files[0];
+
+  if(!file) return;
+
   try{
-    const imported=JSON.parse(await file.text());
-    if(!imported||!Array.isArray(imported.tasks)||!Array.isArray(imported.studies)||!Array.isArray(imported.sports))throw new Error("Format invalide");
-    if(!confirm("Importer cette sauvegarde et remplacer les données actuelles ?"))return;
-    data=imported;saveData();alert("Sauvegarde importée !");
-  }catch(error){alert("Fichier invalide ou incompatible.");}
-  e.target.value="";
+    const imported = JSON.parse(await file.text());
+
+    if(!imported ||
+       !Array.isArray(imported.tasks) ||
+       !Array.isArray(imported.studies) ||
+       !Array.isArray(imported.sports)){
+      throw new Error("Format invalide");
+    }
+
+    if(!confirm("Importer cette sauvegarde et remplacer les données actuelles ?")){
+      return;
+    }
+
+    data = {
+      tasks:normalizeItems(imported.tasks),
+      studies:normalizeItems(imported.studies),
+      sports:normalizeItems(imported.sports),
+      events:normalizeItems(imported.events)
+    };
+
+    saveData();
+    alert("Sauvegarde importée !");
+  }catch(error){
+    alert("Fichier invalide ou incompatible.");
+  }
+
+  event.target.value = "";
 });
-document.getElementById("today").textContent=new Date().toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"});
+
+/* DATE DU JOUR ET DÉMARRAGE */
+document.getElementById("today").textContent =
+  new Date().toLocaleDateString("fr-FR",{
+    weekday:"short",
+    day:"numeric",
+    month:"short"
+  });
+
 loadData();
 render();
 </script>
+
 </body>
 </html>
