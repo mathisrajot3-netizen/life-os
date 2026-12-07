@@ -15,125 +15,66 @@
   --orange:#f4b77d;--pink:#f08db4;
 }
 *{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  min-height:100vh;
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 .app{display:flex;min-height:100vh}
-.sidebar{
-  width:245px;padding:28px 18px;border-right:1px solid var(--border);
-  display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;
-  background:#121319;z-index:5;overflow-y:auto;
-}
+.sidebar{width:245px;padding:28px 18px;border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;background:#121319;z-index:5;overflow-y:auto}
 .logo{display:flex;align-items:center;gap:12px;padding:0 10px 35px}
-.logo-mark{
-  width:39px;height:39px;border-radius:13px;
-  background:linear-gradient(135deg,#a78bfa,#7157c8);
-  display:grid;place-items:center;font-size:20px;font-weight:800;
-}
+.logo-mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,#a78bfa,#7157c8);display:grid;place-items:center;font-size:20px;font-weight:800}
 .logo strong{font-size:17px;letter-spacing:1.5px}
 .logo small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
-.nav-label{
-  color:#656778;font-size:10px;font-weight:700;
-  letter-spacing:1.5px;padding:0 12px;margin:12px 0;
-}
-.nav button{
-  width:100%;display:flex;align-items:center;gap:13px;padding:12px;
-  border:0;background:transparent;color:var(--muted);
-  border-radius:11px;text-align:left;margin:3px 0;font-size:13px;
-}
+.nav-label{color:#656778;font-size:10px;font-weight:700;letter-spacing:1.5px;padding:0 12px;margin:12px 0}
+.nav button{width:100%;display:flex;align-items:center;gap:13px;padding:12px;border:0;background:transparent;color:var(--muted);border-radius:11px;text-align:left;margin:3px 0;font-size:13px}
 .nav button:hover,.nav button.active{background:#24212f;color:#c5b3ff}
 .nav button.active{box-shadow:inset 2px 0 var(--accent)}
 .nav-icon{font-size:17px;width:20px;text-align:center}
 .sidebar-bottom{margin-top:auto}
-.profile{
-  display:flex;align-items:center;gap:10px;padding:15px 8px;
-  border-top:1px solid var(--border)
-}
-.avatar{
-  width:34px;height:34px;border-radius:50%;background:#343044;
-  display:grid;place-items:center;color:#c7b5ff
-}
+.profile{display:flex;align-items:center;gap:10px;padding:15px 8px;border-top:1px solid var(--border)}
+.avatar{width:34px;height:34px;border-radius:50%;background:#343044;display:grid;place-items:center;color:#c7b5ff}
 .profile small{color:var(--muted);font-size:11px;display:block;margin-top:3px}
 .main{margin-left:245px;width:calc(100% - 245px);padding:38px 5%;max-width:1600px}
 .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}
 .eyebrow{font-size:11px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}
 h1{font-size:29px;letter-spacing:-1px;margin:8px 0}
 .subtitle{color:var(--muted);font-size:13px}
-.date{
-  font-size:12px;color:var(--muted);background:var(--panel);
-  padding:11px 14px;border:1px solid var(--border);border-radius:12px
-}
+.date{font-size:12px;color:var(--muted);background:var(--panel);padding:11px 14px;border:1px solid var(--border);border-radius:12px}
 .page{display:none}
 .page.active{display:block}
-.hero{
-  padding:27px 29px;border:1px solid #39314e;border-radius:18px;
-  background:radial-gradient(ellipse at 85% 20%,#44336a 0,transparent 45%),linear-gradient(115deg,#211d30,#191a23);
-  margin-bottom:22px;position:relative;overflow:hidden;
-}
+.hero{padding:27px 29px;border:1px solid #39314e;border-radius:18px;background:radial-gradient(ellipse at 85% 20%,#44336a 0,transparent 45%),linear-gradient(115deg,#211d30,#191a23);margin-bottom:22px;position:relative;overflow:hidden}
 .hero .eyebrow{color:#c3b0f4}
 .hero h2{font-size:24px;margin:12px 0 7px;letter-spacing:-.7px}
 .hero p{font-size:13px;color:#b9b3c8;margin:0;line-height:1.6}
-.hero-tag{
-  display:inline-block;margin-top:18px;padding:8px 12px;
-  background:#ffffff12;border:1px solid #ffffff20;
-  border-radius:9px;font-size:11px;color:#e3dafa
-}
+.hero-tag{display:inline-block;margin-top:18px;padding:8px 12px;background:#ffffff12;border:1px solid #ffffff20;border-radius:9px;font-size:11px;color:#e3dafa}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:22px}
 .card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:19px}
 .card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
 .card-title{font-size:13px;font-weight:600}
-.card-icon{
-  width:34px;height:34px;display:grid;place-items:center;
-  border-radius:10px;background:var(--panel2);font-size:17px
-}
+.card-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--panel2);font-size:17px}
 .metric{font-size:27px;font-weight:700;letter-spacing:-1px}
 .metric-label{color:var(--muted);font-size:11px;margin-top:5px}
 .section-title{font-size:15px;font-weight:650;margin:0 0 15px}
 .content-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:17px}
-.task-row{
-  display:flex;align-items:center;gap:11px;padding:12px 0;
-  border-bottom:1px solid var(--border)
-}
+.task-row{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--border)}
 .task-row:last-child{border:0}
 .task-row input{accent-color:var(--accent);width:16px;height:16px}
 .task-name{font-size:12px;flex:1}
 .task-name.done{text-decoration:line-through;color:var(--muted)}
-.task-category{
-  font-size:10px;color:var(--muted);background:var(--panel2);
-  padding:5px 8px;border-radius:7px
-}
+.task-category{font-size:10px;color:var(--muted);background:var(--panel2);padding:5px 8px;border-radius:7px}
 .progress{height:5px;background:#30313c;border-radius:9px;overflow:hidden;margin-top:13px}
-.progress span{
-  height:100%;display:block;background:var(--accent);
-  border-radius:9px;transition:width .2s
-}
-.panel{
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:16px;padding:21px;margin-bottom:17px
-}
+.progress span{height:100%;display:block;background:var(--accent);border-radius:9px;transition:width .2s}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:21px;margin-bottom:17px}
 .panel-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:10px}
-.btn{
-  background:#a78bfa;color:#171321;border:0;border-radius:10px;
-  padding:10px 15px;font-size:12px;font-weight:700
-}
+.btn{background:#a78bfa;color:#171321;border:0;border-radius:10px;padding:10px 15px;font-size:12px;font-weight:700}
 .btn:hover{filter:brightness(1.1)}
 .btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
-.input{
-  background:#111219;color:var(--text);border:1px solid var(--border);
-  padding:12px;border-radius:10px;width:100%;outline:none;font-size:13px
-}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.input{background:#111219;color:var(--text);border:1px solid var(--border);padding:12px;border-radius:10px;width:100%;outline:none;font-size:13px}
 .input:focus{border-color:var(--accent)}
 .form-row{display:flex;gap:9px;margin-bottom:15px}
 .form-row>*{min-width:0}
 .empty{color:var(--muted);font-size:12px;padding:15px 0}
-.item{
-  padding:14px 0;border-bottom:1px solid var(--border);
-  display:flex;justify-content:space-between;align-items:center;gap:12px
-}
+.item{padding:14px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px}
 .item:last-child{border:0}
 .item strong{font-size:13px}
 .item small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
@@ -141,90 +82,57 @@ h1{font-size:29px;letter-spacing:-1px;margin:8px 0}
 .action-row{display:flex;gap:9px;flex-wrap:wrap}
 .mobile-nav{display:none}
 
-/* Calendrier mensuel */
+/* Calendrier */
 .calendar-shell{overflow:hidden}
-.calendar-toolbar{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:12px;margin-bottom:20px
-}
+.calendar-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
 .month-title{font-size:19px;font-weight:700;text-transform:capitalize}
 .month-controls{display:flex;gap:8px}
-.month-controls button{
-  width:38px;height:38px;border-radius:10px;
-  border:1px solid var(--border);background:var(--panel2);
-  color:var(--text);font-size:19px
-}
+.month-controls button{width:38px;height:38px;border-radius:10px;border:1px solid var(--border);background:var(--panel2);color:var(--text);font-size:19px}
 .month-controls button:hover{border-color:var(--accent);color:var(--accent)}
-.today-btn{
-  border:1px solid var(--border);background:transparent;
-  color:var(--muted);padding:8px 11px;border-radius:9px;font-size:11px
-}
-.calendar-grid{
-  display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
-  gap:6px
-}
-.weekday{
-  text-align:center;color:var(--muted);font-size:10px;
-  font-weight:700;padding:8px 0;text-transform:uppercase
-}
-.day-cell{
-  min-height:75px;border:1px solid var(--border);
-  background:#14151d;border-radius:10px;padding:8px 5px;
-  color:var(--text);display:flex;flex-direction:column;
-  align-items:center;gap:7px;transition:.15s
-}
+.today-btn{border:1px solid var(--border);background:transparent;color:var(--muted);padding:8px 11px;border-radius:9px;font-size:11px}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.weekday{text-align:center;color:var(--muted);font-size:10px;font-weight:700;padding:8px 0;text-transform:uppercase}
+.day-cell{min-height:75px;border:1px solid var(--border);background:#14151d;border-radius:10px;padding:8px 5px;color:var(--text);display:flex;flex-direction:column;align-items:center;gap:7px;transition:.15s}
 .day-cell:hover{border-color:#7763a9;background:#201d2b}
 .day-cell.outside{opacity:.3}
 .day-cell.selected{border:1px solid var(--accent);background:#29223b}
-.day-cell.today .day-number{
-  background:var(--accent);color:#171321;
-}
-.day-number{
-  width:25px;height:25px;border-radius:50%;
-  display:grid;place-items:center;font-size:12px;font-weight:600
-}
+.day-cell.today .day-number{background:var(--accent);color:#171321}
+.day-number{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600}
 .day-dots{display:flex;justify-content:center;gap:3px;flex-wrap:wrap;min-height:7px}
 .day-dot{width:6px;height:6px;border-radius:50%;display:inline-block}
-.dot-etudes{background:var(--blue)}
-.dot-sport{background:var(--green)}
-.dot-personnel{background:var(--orange)}
-.dot-projet{background:var(--pink)}
-.dot-autre{background:var(--accent)}
-.calendar-legend{
-  display:flex;gap:13px;flex-wrap:wrap;margin-top:17px;
-  color:var(--muted);font-size:10px
-}
+.dot-etudes{background:var(--blue)}.dot-sport{background:var(--green)}.dot-personnel{background:var(--orange)}.dot-projet{background:var(--pink)}.dot-autre{background:var(--accent)}
+.calendar-legend{display:flex;gap:13px;flex-wrap:wrap;margin-top:17px;color:var(--muted);font-size:10px}
 .legend-item{display:flex;align-items:center;gap:6px}
 .legend-dot{width:7px;height:7px;border-radius:50%}
-.selected-day-heading{
-  display:flex;justify-content:space-between;align-items:center;
-  gap:10px;margin-bottom:10px
-}
-.selected-day-heading h3{
-  font-size:14px;margin:0;text-transform:capitalize
-}
-.calendar-event{
-  display:flex;justify-content:space-between;align-items:center;
-  gap:12px;padding:13px 0;border-bottom:1px solid var(--border)
-}
+.selected-day-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.selected-day-heading h3{font-size:14px;margin:0;text-transform:capitalize}
+.calendar-event{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--border)}
 .calendar-event:last-child{border-bottom:0}
 .calendar-event strong{font-size:13px}
-.calendar-event small{
-  display:block;color:var(--muted);font-size:11px;margin-top:5px
-}
+.calendar-event small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
 .calendar-info{flex:1;min-width:0}
-.calendar-tag{
-  display:inline-block;margin-top:7px;padding:4px 7px;
-  background:#a78bfa18;color:#c5b3ff;border-radius:6px;font-size:10px
-}
-.calendar-delete{
-  border:0;background:transparent;color:#9b8292;
-  font-size:19px;padding:8px
-}
-.calendar-section-label{
-  color:var(--muted);font-size:10px;letter-spacing:1px;
-  text-transform:uppercase;margin:18px 0 5px
-}
+.calendar-tag{display:inline-block;margin-top:7px;padding:4px 7px;background:#a78bfa18;color:#c5b3ff;border-radius:6px;font-size:10px}
+.calendar-delete{border:0;background:transparent;color:#9b8292;font-size:19px;padding:8px}
+.calendar-section-label{color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase;margin:18px 0 5px}
+
+/* Objectifs et habitudes */
+.goal-card,.habit-card{background:#14151d;border:1px solid var(--border);border-radius:13px;padding:16px;margin-bottom:11px}
+.goal-top,.habit-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.goal-title,.habit-title{font-size:13px;font-weight:650}
+.goal-detail,.habit-detail{font-size:11px;color:var(--muted);margin-top:5px}
+.goal-progress{height:7px;background:#30313c;border-radius:10px;overflow:hidden;margin:13px 0 9px}
+.goal-progress span{display:block;height:100%;background:linear-gradient(90deg,#8e72df,#bba7ff);border-radius:10px;transition:width .2s}
+.goal-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.goal-percent{font-size:11px;color:#c5b3ff;font-weight:700}
+.goal-actions{display:flex;align-items:center;gap:7px}
+.goal-actions button{border:1px solid var(--border);background:var(--panel2);color:var(--text);border-radius:8px;padding:7px 10px;font-size:11px}
+.goal-actions button.add-progress{background:#29223b;border-color:#51416f;color:#d4c6ff}
+.habit-check{width:23px;height:23px;accent-color:var(--accent);flex-shrink:0}
+.habit-card.completed{border-color:#426b5c;background:#17221f}
+.habit-card.completed .habit-title{color:var(--green)}
+.habit-summary{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.habit-summary strong{font-size:22px}
+.habit-summary span{font-size:11px;color:var(--muted)}
 .footer-note{font-size:10px;color:#666979;text-align:center;margin-top:35px}
 
 @media(max-width:850px){
@@ -244,17 +152,8 @@ h1{font-size:29px;letter-spacing:-1px;margin:8px 0}
   .grid{gap:10px}
   .card{padding:14px}
   .metric{font-size:24px}
-  .mobile-nav{
-    display:flex;position:fixed;bottom:0;left:0;right:0;z-index:10;
-    background:#171820f5;backdrop-filter:blur(15px);
-    border-top:1px solid var(--border);justify-content:flex-start;
-    overflow-x:auto;padding:10px 3px calc(10px + env(safe-area-inset-bottom))
-  }
-  .mobile-nav button{
-    background:transparent;border:0;color:var(--muted);
-    font-size:9px;display:flex;flex:1 0 58px;
-    flex-direction:column;align-items:center;gap:5px
-  }
+  .mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:10;background:#171820f5;backdrop-filter:blur(15px);border-top:1px solid var(--border);justify-content:flex-start;overflow-x:auto;padding:10px 3px calc(10px + env(safe-area-inset-bottom))}
+  .mobile-nav button{background:transparent;border:0;color:var(--muted);font-size:9px;display:flex;flex:1 0 58px;flex-direction:column;align-items:center;gap:5px}
   .mobile-nav button.active{color:var(--accent)}
   .mobile-nav span{font-size:18px}
   .form-row{flex-wrap:wrap}
@@ -272,7 +171,6 @@ h1{font-size:29px;letter-spacing:-1px;margin:8px 0}
 
 <body>
 <div class="app">
-
 <aside class="sidebar">
   <div class="logo">
     <div class="logo-mark">L</div>
@@ -283,6 +181,8 @@ h1{font-size:29px;letter-spacing:-1px;margin:8px 0}
     <button class="active" data-page="home"><span class="nav-icon">⌂</span>Vue d'ensemble</button>
     <button data-page="tasks"><span class="nav-icon">✓</span>Mes tâches</button>
     <button data-page="calendar"><span class="nav-icon">▦</span>Calendrier</button>
+    <button data-page="goals"><span class="nav-icon">◎</span>Objectifs</button>
+    <button data-page="habits"><span class="nav-icon">✦</span>Habitudes</button>
     <button data-page="study"><span class="nav-icon">▤</span>Études</button>
     <button data-page="sport"><span class="nav-icon">◈</span>Sport</button>
     <button data-page="projects"><span class="nav-icon">◇</span>Projets partagés</button>
@@ -321,6 +221,16 @@ h1{font-size:29px;letter-spacing:-1px;margin:8px 0}
       <div class="metric-label">Tâches en attente</div>
     </div>
     <div class="card">
+      <div class="card-head"><span class="card-title">Objectifs actifs</span><span class="card-icon">◎</span></div>
+      <div class="metric" id="goal-count">0</div>
+      <div class="metric-label">Objectifs enregistrés</div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="card-title">Habitudes du jour</span><span class="card-icon">✦</span></div>
+      <div class="metric" id="habit-count">0/0</div>
+      <div class="metric-label">Habitudes réalisées aujourd'hui</div>
+    </div>
+    <div class="card">
       <div class="card-head"><span class="card-title">Cours enregistrés</span><span class="card-icon">▤</span></div>
       <div class="metric" id="study-count">0</div>
       <div class="metric-label">Matières ou chapitres</div>
@@ -347,6 +257,22 @@ h1{font-size:29px;letter-spacing:-1px;margin:8px 0}
       <p class="subtitle" style="margin-top:17px">Chaque petite avancée compte.</p>
     </div>
   </div>
+  <div class="content-grid">
+    <div class="panel">
+      <div class="panel-heading">
+        <h3 class="section-title">Mes objectifs</h3>
+        <button class="btn secondary" onclick="showPage('goals')">Tout voir →</button>
+      </div>
+      <div id="home-goals"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-heading">
+        <h3 class="section-title">Mes habitudes aujourd'hui</h3>
+        <button class="btn secondary" onclick="showPage('habits')">Tout voir →</button>
+      </div>
+      <div id="home-habits"></div>
+    </div>
+  </div>
   <div class="panel">
     <div class="panel-heading">
       <h3 class="section-title">Mes prochains événements</h3>
@@ -364,8 +290,7 @@ h1{font-size:29px;letter-spacing:-1px;margin:8px 0}
       <div class="form-row">
         <input class="input" id="task-input" placeholder="Ex. Réviser mon chapitre de maths..." required>
         <select class="input" id="task-category" style="max-width:150px">
-          <option>Personnel</option><option>Études</option>
-          <option>Sport</option><option>Projet</option>
+          <option>Personnel</option><option>Études</option><option>Sport</option><option>Projet</option>
         </select>
         <button class="btn">Ajouter +</button>
       </div>
@@ -387,7 +312,6 @@ h1{font-size:29px;letter-spacing:-1px;margin:8px 0}
     <h2>Ton calendrier.</h2>
     <p>Visualise ton mois, repère tes événements et organise tes journées.</p>
   </div>
-
   <div class="panel">
     <div class="panel-heading"><h3 class="section-title">Ajouter un événement</h3></div>
     <form id="calendar-form">
@@ -395,14 +319,12 @@ h1{font-size:29px;letter-spacing:-1px;margin:8px 0}
         <input class="input" id="calendar-title" placeholder="Ex. Contrôle de mathématiques" required>
         <input class="input" id="calendar-date" type="date" required>
         <select class="input" id="calendar-category">
-          <option>Études</option><option>Sport</option>
-          <option>Personnel</option><option>Projet</option><option>Autre</option>
+          <option>Études</option><option>Sport</option><option>Personnel</option><option>Projet</option><option>Autre</option>
         </select>
         <button class="btn">Ajouter au calendrier +</button>
       </div>
     </form>
   </div>
-
   <div class="panel calendar-shell">
     <div class="calendar-toolbar">
       <div class="month-title" id="month-title"></div>
@@ -412,9 +334,7 @@ h1{font-size:29px;letter-spacing:-1px;margin:8px 0}
       </div>
       <button type="button" class="today-btn" id="go-today">Aujourd'hui</button>
     </div>
-
     <div class="calendar-grid" id="calendar-grid"></div>
-
     <div class="calendar-legend">
       <span class="legend-item"><i class="legend-dot dot-etudes"></i>Études</span>
       <span class="legend-item"><i class="legend-dot dot-sport"></i>Sport</span>
@@ -423,7 +343,6 @@ h1{font-size:29px;letter-spacing:-1px;margin:8px 0}
       <span class="legend-item"><i class="legend-dot dot-autre"></i>Autre</span>
     </div>
   </div>
-
   <div class="panel">
     <div class="selected-day-heading">
       <h3 id="selected-day-title">Événements du jour</h3>
@@ -431,7 +350,6 @@ h1{font-size:29px;letter-spacing:-1px;margin:8px 0}
     </div>
     <div id="selected-day-events"></div>
   </div>
-
   <div class="panel">
     <div class="panel-heading">
       <h3 class="section-title">Tous mes événements</h3>
@@ -439,6 +357,66 @@ h1{font-size:29px;letter-spacing:-1px;margin:8px 0}
     </div>
     <div id="calendar-list"></div>
   </div>
+</section>
+
+<!-- OBJECTIFS -->
+<section class="page" id="goals">
+  <div class="hero">
+    <div class="eyebrow">CAP SUR TES PROJETS</div>
+    <h2>Chaque objectif commence par une étape.</h2>
+    <p>Définis ce que tu souhaites accomplir et avance progressivement à ton rythme.</p>
+  </div>
+  <div class="panel">
+    <div class="panel-heading"><h3 class="section-title">Créer un objectif</h3></div>
+    <form id="goal-form">
+      <div style="display:grid;gap:11px">
+        <input class="input" id="goal-input" placeholder="Ex. Terminer mon projet personnel" required>
+        <input class="input" id="goal-target" type="number" min="1" max="1000000" value="10" placeholder="Nombre d'étapes à réaliser" required>
+        <button class="btn">Créer mon objectif +</button>
+      </div>
+    </form>
+    <p class="subtitle" style="margin:12px 0 0">La cible correspond au nombre d'étapes que tu souhaites atteindre. Tu pourras augmenter ta progression avec le bouton +1.</p>
+  </div>
+  <div class="panel">
+    <div class="panel-heading">
+      <h3 class="section-title">Ma progression</h3>
+      <span class="eyebrow" id="goal-total">0 OBJECTIF</span>
+    </div>
+    <div id="goal-list"></div>
+  </div>
+</section>
+
+<!-- HABITUDES -->
+<section class="page" id="habits">
+  <div class="hero">
+    <div class="eyebrow">TES PETITES ROUTINES</div>
+    <h2>Les habitudes font la différence.</h2>
+    <p>Choisis quelques habitudes simples et coche-les lorsque tu les as réalisées.</p>
+  </div>
+  <div class="panel">
+    <div class="panel-heading"><h3 class="section-title">Ajouter une habitude</h3></div>
+    <form id="habit-form">
+      <div class="form-row">
+        <input class="input" id="habit-input" placeholder="Ex. Lire, ranger mon bureau..." required>
+        <button class="btn">Ajouter +</button>
+      </div>
+    </form>
+  </div>
+  <div class="panel">
+    <div class="habit-summary">
+      <div><strong id="habit-progress-label">0/0</strong><div class="metric-label">Habitudes réalisées aujourd'hui</div></div>
+      <span id="habit-progress-percent">0%</span>
+    </div>
+    <div class="progress"><span id="habit-progress-bar" style="width:0%"></span></div>
+  </div>
+  <div class="panel">
+    <div class="panel-heading">
+      <h3 class="section-title">Mes habitudes</h3>
+      <span class="eyebrow" id="habit-total">0 HABITUDE</span>
+    </div>
+    <div id="habit-list"></div>
+  </div>
+  <p class="subtitle">Les coches sont enregistrées par date. Chaque nouvelle journée commence avec une nouvelle liste à cocher, sans effacer ton historique.</p>
 </section>
 
 <!-- ÉTUDES -->
@@ -496,7 +474,7 @@ h1{font-size:29px;letter-spacing:-1px;margin:8px 0}
   </div>
 </div>
 
-<div class="footer-note">LIFE OS · VERSION 0.3 · TES DONNÉES RESTENT SUR CET APPAREIL</div>
+<div class="footer-note">LIFE OS · VERSION 0.4 · TES DONNÉES RESTENT SUR CET APPAREIL</div>
 </main>
 </div>
 
@@ -504,6 +482,8 @@ h1{font-size:29px;letter-spacing:-1px;margin:8px 0}
   <button class="active" data-page="home"><span>⌂</span>Accueil</button>
   <button data-page="tasks"><span>✓</span>Tâches</button>
   <button data-page="calendar"><span>▦</span>Calendrier</button>
+  <button data-page="goals"><span>◎</span>Objectifs</button>
+  <button data-page="habits"><span>✦</span>Habitudes</button>
   <button data-page="study"><span>▤</span>Études</button>
   <button data-page="sport"><span>◈</span>Sport</button>
   <button data-page="projects"><span>◇</span>Projets</button>
@@ -512,7 +492,10 @@ h1{font-size:29px;letter-spacing:-1px;margin:8px 0}
 <script>
 const KEY = "life-os-v01";
 
-let data = {tasks:[],studies:[],sports:[],events:[]};
+let data = {
+  tasks:[],studies:[],sports:[],events:[],
+  goals:[],habits:[]
+};
 
 function makeId(){
   if(window.crypto && crypto.randomUUID) return crypto.randomUUID();
@@ -537,12 +520,28 @@ function loadData(){
         tasks:normalizeItems(parsed.tasks),
         studies:normalizeItems(parsed.studies),
         sports:normalizeItems(parsed.sports),
-        events:normalizeItems(parsed.events)
+        events:normalizeItems(parsed.events),
+        goals:normalizeItems(parsed.goals).map(goal=>({
+          ...goal,
+          target:validNumber(goal.target,10),
+          current:validNumber(goal.current,0)
+        })),
+        habits:normalizeItems(parsed.habits).map(habit=>({
+          ...habit,
+          completedDates:Array.isArray(habit.completedDates)
+            ? habit.completedDates.filter(date=>typeof date==="string")
+            : []
+        }))
       };
     }
   }catch(error){
     console.warn("Sauvegarde locale illisible.");
   }
+}
+
+function validNumber(value,fallback){
+  const number=Number(value);
+  return Number.isFinite(number) && number>0 ? Math.floor(number) : fallback;
 }
 
 function saveData(){
@@ -564,6 +563,8 @@ const pages={
   home:["Vue d'ensemble","Tout ce qui compte, au même endroit."],
   tasks:["Mes tâches","Organise tes priorités."],
   calendar:["Calendrier","Toutes tes dates importantes au même endroit."],
+  goals:["Mes objectifs","Définis tes objectifs et suis tes progrès."],
+  habits:["Mes habitudes","Construis tes routines à ton rythme."],
   study:["Études","Tes matières et tes révisions."],
   sport:["Sport","Garde une trace de tes activités."],
   projects:["Projets partagés","Travaille avec ton ami."]
@@ -609,6 +610,90 @@ function toggleTask(id){
 function deleteTask(id){
   data.tasks=data.tasks.filter(item=>item.id!==id);
   saveData();
+}
+
+/* OBJECTIFS */
+document.getElementById("goal-form").addEventListener("submit",event=>{
+  event.preventDefault();
+  const input=document.getElementById("goal-input");
+  const targetInput=document.getElementById("goal-target");
+  const title=input.value.trim();
+  const target=Number(targetInput.value);
+
+  if(!title || !Number.isInteger(target) || target<1 || target>1000000){
+    alert("Indique un objectif et une cible comprise entre 1 et 1 000 000.");
+    return;
+  }
+
+  data.goals.unshift({
+    id:makeId(),title,target,current:0,
+    createdAt:getLocalDate()
+  });
+
+  input.value="";
+  targetInput.value="10";
+  saveData();
+});
+
+function increaseGoal(id){
+  const goal=data.goals.find(item=>item.id===id);
+  if(!goal) return;
+  goal.current=Math.min(goal.target,Number(goal.current||0)+1);
+  saveData();
+}
+
+function decreaseGoal(id){
+  const goal=data.goals.find(item=>item.id===id);
+  if(!goal) return;
+  goal.current=Math.max(0,Number(goal.current||0)-1);
+  saveData();
+}
+
+function deleteGoal(id){
+  data.goals=data.goals.filter(item=>item.id!==id);
+  saveData();
+}
+
+/* HABITUDES */
+document.getElementById("habit-form").addEventListener("submit",event=>{
+  event.preventDefault();
+  const input=document.getElementById("habit-input");
+  const title=input.value.trim();
+  if(!title) return;
+
+  data.habits.unshift({
+    id:makeId(),
+    title,
+    completedDates:[]
+  });
+
+  input.value="";
+  saveData();
+});
+
+function toggleHabit(id){
+  const habit=data.habits.find(item=>item.id===id);
+  if(!habit) return;
+
+  if(!Array.isArray(habit.completedDates)) habit.completedDates=[];
+
+  const today=getLocalDate();
+  if(habit.completedDates.includes(today)){
+    habit.completedDates=habit.completedDates.filter(date=>date!==today);
+  }else{
+    habit.completedDates.push(today);
+  }
+  saveData();
+}
+
+function deleteHabit(id){
+  data.habits=data.habits.filter(item=>item.id!==id);
+  saveData();
+}
+
+function habitDoneToday(habit){
+  return Array.isArray(habit.completedDates) &&
+    habit.completedDates.includes(getLocalDate());
 }
 
 /* ÉTUDES */
@@ -665,7 +750,6 @@ calendarDateInput.value=getLocalDate();
 
 let displayedMonth=new Date();
 displayedMonth.setDate(1);
-
 let selectedDate=getLocalDate();
 
 document.getElementById("calendar-form").addEventListener("submit",event=>{
@@ -738,8 +822,7 @@ function renderMonth(){
     month:"long",year:"numeric"
   });
 
-  const weekdays=["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"];
-  weekdays.forEach(day=>{
+  ["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"].forEach(day=>{
     const label=document.createElement("div");
     label.className="weekday";
     label.textContent=day;
@@ -896,6 +979,195 @@ function removeItem(type,id){
   saveData();
 }
 
+/* AFFICHAGE DES OBJECTIFS */
+function renderGoals(){
+  const list=document.getElementById("goal-list");
+  const homeList=document.getElementById("home-goals");
+  const total=data.goals.length;
+
+  document.getElementById("goal-total").textContent=
+    total+" OBJECTIF"+(total>1 ? "S" : "");
+
+  document.getElementById("goal-count").textContent=total;
+  list.replaceChildren();
+  homeList.replaceChildren();
+
+  if(!total){
+    const empty=document.createElement("div");
+    empty.className="empty";
+    empty.textContent="Aucun objectif pour le moment. Crée ton premier objectif !";
+    list.appendChild(empty);
+
+    const homeEmpty=document.createElement("div");
+    homeEmpty.className="empty";
+    homeEmpty.textContent="Tes objectifs apparaîtront ici.";
+    homeList.appendChild(homeEmpty);
+    return;
+  }
+
+  data.goals.forEach(goal=>{
+    const target=Math.max(1,Number(goal.target)||1);
+    const current=Math.max(0,Number(goal.current)||0);
+    const percent=Math.min(100,Math.round(current/target*100));
+
+    const card=document.createElement("div");
+    card.className="goal-card";
+
+    const top=document.createElement("div");
+    top.className="goal-top";
+
+    const info=document.createElement("div");
+    const title=document.createElement("div");
+    title.className="goal-title";
+    title.textContent=goal.title;
+
+    const detail=document.createElement("div");
+    detail.className="goal-detail";
+    detail.textContent=current+" / "+target+" étapes réalisées";
+
+    info.append(title,detail);
+
+    const percentage=document.createElement("span");
+    percentage.className="goal-percent";
+    percentage.textContent=percent+"%";
+
+    top.append(info,percentage);
+
+    const bar=document.createElement("div");
+    bar.className="goal-progress";
+    const fill=document.createElement("span");
+    fill.style.width=percent+"%";
+    bar.appendChild(fill);
+
+    const bottom=document.createElement("div");
+    bottom.className="goal-bottom";
+
+    const actions=document.createElement("div");
+    actions.className="goal-actions";
+
+    const minus=document.createElement("button");
+    minus.type="button";
+    minus.textContent="−1";
+    minus.disabled=current<=0;
+    minus.addEventListener("click",()=>decreaseGoal(goal.id));
+
+    const plus=document.createElement("button");
+    plus.type="button";
+    plus.className="add-progress";
+    plus.textContent="+1 étape";
+    plus.disabled=current>=target;
+    plus.addEventListener("click",()=>increaseGoal(goal.id));
+
+    const remove=document.createElement("button");
+    remove.type="button";
+    remove.className="delete";
+    remove.textContent="×";
+    remove.setAttribute("aria-label","Supprimer cet objectif");
+    remove.addEventListener("click",()=>deleteGoal(goal.id));
+
+    actions.append(minus,plus,remove);
+    bottom.append(actions);
+
+    card.append(top,bar,bottom);
+    list.appendChild(card);
+
+    if(homeList.children.length<3){
+      const homeCard=card.cloneNode(true);
+      const homeActions=homeCard.querySelector(".goal-actions");
+      if(homeActions) homeActions.remove();
+      homeList.appendChild(homeCard);
+    }
+  });
+}
+
+/* AFFICHAGE DES HABITUDES */
+function renderHabits(){
+  const list=document.getElementById("habit-list");
+  const homeList=document.getElementById("home-habits");
+  const total=data.habits.length;
+  const done=data.habits.filter(habitDoneToday).length;
+  const percent=total ? Math.round(done/total*100) : 0;
+
+  document.getElementById("habit-total").textContent=
+    total+" HABITUDE"+(total>1 ? "S" : "");
+  document.getElementById("habit-count").textContent=done+"/"+total;
+  document.getElementById("habit-progress-label").textContent=done+"/"+total;
+  document.getElementById("habit-progress-percent").textContent=percent+"%";
+  document.getElementById("habit-progress-bar").style.width=percent+"%";
+
+  list.replaceChildren();
+  homeList.replaceChildren();
+
+  if(!total){
+    const empty=document.createElement("div");
+    empty.className="empty";
+    empty.textContent="Aucune habitude pour le moment. Ajoute ta première routine !";
+    list.appendChild(empty);
+
+    const homeEmpty=document.createElement("div");
+    homeEmpty.className="empty";
+    homeEmpty.textContent="Tes habitudes du jour apparaîtront ici.";
+    homeList.appendChild(homeEmpty);
+    return;
+  }
+
+  data.habits.forEach(habit=>{
+    const completed=habitDoneToday(habit);
+
+    const card=document.createElement("div");
+    card.className="habit-card"+(completed ? " completed" : "");
+
+    const top=document.createElement("div");
+    top.className="habit-top";
+
+    const info=document.createElement("div");
+    const title=document.createElement("div");
+    title.className="habit-title";
+    title.textContent=habit.title;
+
+    const detail=document.createElement("div");
+    detail.className="habit-detail";
+    detail.textContent=completed ? "Réalisée aujourd'hui ✓" : "À faire aujourd'hui";
+
+    info.append(title,detail);
+
+    const controls=document.createElement("div");
+    controls.className="goal-actions";
+
+    const checkbox=document.createElement("input");
+    checkbox.type="checkbox";
+    checkbox.className="habit-check";
+    checkbox.checked=completed;
+    checkbox.setAttribute("aria-label","Marquer comme réalisée");
+    checkbox.addEventListener("change",()=>toggleHabit(habit.id));
+
+    const remove=document.createElement("button");
+    remove.type="button";
+    remove.className="delete";
+    remove.textContent="×";
+    remove.setAttribute("aria-label","Supprimer cette habitude");
+    remove.addEventListener("click",()=>deleteHabit(habit.id));
+
+    controls.append(checkbox,remove);
+    top.append(info,controls);
+    card.appendChild(top);
+    list.appendChild(card);
+
+    if(homeList.children.length<4){
+      const homeCard=card.cloneNode(true);
+      const homeCheckbox=homeCard.querySelector("input");
+      const homeRemove=homeCard.querySelector("button");
+      if(homeCheckbox){
+        homeCheckbox.addEventListener("change",()=>toggleHabit(habit.id));
+      }
+      if(homeRemove){
+        homeRemove.addEventListener("click",()=>deleteHabit(habit.id));
+      }
+      homeList.appendChild(homeCard);
+    }
+  });
+}
+
 /* AFFICHAGE GÉNÉRAL */
 function render(){
   const pending=data.tasks.filter(task=>!task.done).length;
@@ -946,6 +1218,8 @@ function render(){
     `).join("") ||
     '<div class="empty">Tes séances enregistrées apparaîtront ici.</div>';
 
+  renderGoals();
+  renderHabits();
   renderCalendar();
 }
 
@@ -985,7 +1259,18 @@ document.getElementById("import-file").addEventListener("change",async event=>{
       tasks:normalizeItems(imported.tasks),
       studies:normalizeItems(imported.studies),
       sports:normalizeItems(imported.sports),
-      events:normalizeItems(imported.events)
+      events:normalizeItems(imported.events),
+      goals:normalizeItems(imported.goals).map(goal=>({
+        ...goal,
+        target:validNumber(goal.target,10),
+        current:validNumber(goal.current,0)
+      })),
+      habits:normalizeItems(imported.habits).map(habit=>({
+        ...habit,
+        completedDates:Array.isArray(habit.completedDates)
+          ? habit.completedDates.filter(date=>typeof date==="string")
+          : []
+      }))
     };
 
     saveData();
